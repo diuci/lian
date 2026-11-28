@@ -228,15 +228,15 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
   font-size:13.5px;color:var(--ink-soft);line-height:1.7
 }
 .notice a{color:var(--cinnabar)}
-.panel{max-width:640px;margin:0 auto;padding:22px 20px}
+.panel{max-width:640px;margin:0 auto;padding:16px}
 .panel h2{font-family:var(--round);font-size:21px;margin:0 0 6px}
-.panel h3{font-family:var(--round);font-size:15px;margin:22px 0 8px}
+.panel h3{font-family:var(--round);font-size:15px;margin:16px 0 8px}
 .lead{color:var(--ink-soft);font-size:13.5px;margin:0 0 14px}
 .dim{color:var(--ink-faint);font-size:12.5px}
 .stages{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .pill{
   border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
-  border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--serif);font-size:13.5px
+  border-radius:999px;min-height:36px;padding:6px 14px;cursor:pointer;font-family:var(--serif);font-size:13.5px
 }
 .pill.on{background:var(--cinnabar);border-color:var(--cinnabar);color:var(--on-accent)}
 .vol h3{margin:18px 0 6px}
