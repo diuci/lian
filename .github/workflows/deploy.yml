@@ -30,6 +30,11 @@ jobs:
       - name: 将核心放到同步脚本约定位置
         run: mv _diuci-core ../diuci-core
 
+      - name: 构建统一核心
+        run: |
+          npm --prefix ../diuci-core ci
+          npm --prefix ../diuci-core run build
+
       - name: 校验已提交 vendor 与锁
         run: npm run check:core
 
