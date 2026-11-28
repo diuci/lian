@@ -106,7 +106,7 @@ export function useGame(source: any, day: string, pick?: { pieceId: string, part
   function commit() {
     const text = currentString.value
     if (!path.value.length) return { ok: false, reason: 'empty' }
-    const target = units.findIndex((u, i) => u === text && !found.value.includes(i))
+    const target = units.findIndex((u: string, i: number) => u === text && !found.value.includes(i))
     if (target < 0) {
       mistakes.value++
       lastWrong.value = text

@@ -21,6 +21,18 @@ jobs:
       - name: 检出
         uses: actions/checkout@v5
 
+      - name: 检出统一核心
+        uses: actions/checkout@v5
+        with:
+          repository: diuci/diuci-core
+          path: _diuci-core
+
+      - name: 将核心放到同步脚本约定位置
+        run: mv _diuci-core ../diuci-core
+
+      - name: 校验已提交 vendor 与锁
+        run: npm run check:core
+
       - name: 设置 Node
         uses: actions/setup-node@v4
         with:

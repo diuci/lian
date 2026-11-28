@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const DIST = resolve(HERE, '../dist')
-const TOKENS = resolve(HERE, '../src/styles/tokens.css')
+const TOKENS = resolve(HERE, '../vendor/diuci-core/styles/tokens.css')
 
 const ANCHORS = [
   '<title>连词成句 · 把必背课文连出来 | 丢词夺理</title>',

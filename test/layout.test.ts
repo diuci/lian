@@ -26,7 +26,7 @@ describe('切段与容量', () => {
     const many = Array.from({ length: 22 }, (_, i) => '字'.repeat(4 + (i % 3)))
     const parts = chunkUnits(many, MAX_CHARS)
     expect(parts.length).toBeGreaterThanOrEqual(2)
-    for (const p of parts) expect(p.reduce((n, u) => n + u.length, 0)).toBeLessThanOrEqual(MAX_CHARS)
+    for (const p of parts) expect(p.reduce((n: number, u: string) => n + u.length, 0)).toBeLessThanOrEqual(MAX_CHARS)
     expect(parts.flat().join('')).toBe(many.join(''))
   })
   it('切段不许留下比整块盘还长的一段（登泰山记那种形状）', () => {
@@ -35,7 +35,7 @@ describe('切段与容量', () => {
     const lens = [4, 4, 2, 4, 5, 5, 6, 4, 5, 7, 11, 6, 3, 2, 6, 5, 4, 4, 12, 4, 6, 6, 8, 7, 8, 5, 3, 3, 4, 4, 4, 4, 4, 3, 7, 5, 8, 5, 7, 6, 5, 3, 4, 4, 6, 2, 4, 8, 3, 2, 7, 3, 7, 8, 12, 2, 7, 5, 2, 4, 8, 2, 4, 7, 5, 4, 4, 5, 7, 11, 7, 6, 7, 5, 4, 3, 2, 4, 3, 2, 3, 2, 3, 3, 2, 3, 5, 8, 6, 5]
     const units = lens.map((n) => '字'.repeat(n))
     const parts = chunkUnits(units, MAX_CHARS)
-    for (const p of parts) expect(p.reduce((n, u) => n + u.length, 0)).toBeLessThanOrEqual(MAX_CHARS)
+    for (const p of parts) expect(p.reduce((n: number, u: string) => n + u.length, 0)).toBeLessThanOrEqual(MAX_CHARS)
     expect(parts.flat().join('')).toBe(units.join(''))
   })
   it('装不下的就是装不下', () => {

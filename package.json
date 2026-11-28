@@ -5,7 +5,11 @@
   "packageManager": "npm@11.17.0",
   "scripts": {
     "dev": "vite --port 4455",
-    "build": "vite build",
+    "prebuild": "npm run check:core && npm run sync:core",
+    "build": "node tools/seo.mjs && vite build && node tools/seo.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "sync:core": "node ../diuci-core/tools/sync.mjs --target .",
+    "check:seo": "node tools/seo.mjs --check",
     "preview": "vite preview",
     "test": "vitest --run",
     "test:watch": "vitest",
@@ -19,7 +23,7 @@
     "smoke": "node tools/smoke-lian.mjs",
     "selftest": "node tools/check-legal.mjs --selftest && node tools/check-build.mjs --selftest && node tools/smoke-lian.mjs --selftest && node tools/sync-corpus.mjs --selftest && node tools/build-readings.mjs --selftest && node tools/check-puzzle.mjs --selftest && node tools/check-ui.mjs --selftest && node tools/check-core.mjs --selftest",
     "report:readings": "node tools/build-readings.mjs --report",
-    "verify": "npm run selftest && npm test && npm run build && npm run check:build && npm run check:legal && npm run check:puzzle && npm run check:corpus && node tools/build-readings.mjs --check && npm run check:ui && node tools/check-core.mjs",
+    "verify": "npm run check:core && npm run selftest && npm test && npm run typecheck && npm run build && npm run check:build && npm run check:legal && npm run check:puzzle && npm run check:corpus && node tools/build-readings.mjs --check && npm run check:ui && npm run check:core && npm run check:seo",
     "check:core": "node tools/check-core.mjs"
   },
   "dependencies": {

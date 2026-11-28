@@ -108,7 +108,7 @@ function dayDiff(a: string, b: string) {
   return Math.round((da - db) / 86400000)
 }
 
-function streakOf(daily: Record_) {
+function streakOf(daily: Record_[]) {
   if (!daily.length) return 0
   let streak = 0
   for (let i = daily.length - 1; i >= 0; i--) {

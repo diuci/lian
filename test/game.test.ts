@@ -85,10 +85,10 @@ describe('玩法', () => {
   it('排序正确才算完成', () => {
     const g = useGame(corpus.pieces, '2026-10-06', { pieceId: 'yueyang', part: 0 })
     for (const path of g.solutionPaths()) { for (const c of path) g.tap(c); g.commit() }
-    g.order.value = g.units.map((_, i) => i).reverse()
+    g.order.value = g.units.map((_: string, i: number) => i).reverse()
     expect(g.checkOrder()).toBe(false)
     expect(g.phase.value).toBe('order')
-    g.order.value = g.units.map((_, i) => i)
+    g.order.value = g.units.map((_: string, i: number) => i)
     expect(g.checkOrder()).toBe(true)
     expect(g.phase.value).toBe('done')
   })

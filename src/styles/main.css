@@ -1,3 +1,10 @@
+/* 无 JS / 爬虫可见的静态首页正文；Vue 挂载后由游戏界面替换。 */
+.seo-shell{max-width:760px;margin:0 auto;padding:24px 20px 48px;line-height:1.9}
+.seo-shell h1{font-family:var(--round);font-size:30px;margin:0 0 8px}
+.seo-shell h2{font-family:var(--round);font-size:20px;margin:24px 0 6px}
+.seo-shell p{margin:8px 0;color:var(--ink-soft)}
+.seo-shell a{color:var(--cinnabar)}
+
 /* 连词成句：站点级样式。颜色一律走 tokens.css 的变量，不在这里写死色值。 */
 
 /* 本站语义色：名字是本站的，值一律 var() 指向正本（规范 §1）。

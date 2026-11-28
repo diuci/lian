@@ -1,35 +1,19 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import GameView from './components/GameView.vue'
-import TabBar from './components/TabBar.vue'
+import SiteHeader from '../vendor/diuci-core/components/SiteHeader.vue'
+import SiteFooter from '../vendor/diuci-core/components/SiteFooter.vue'
+import MobileTabBar from '../vendor/diuci-core/components/MobileTabBar.vue'
 import corpus from '~/data/corpus.json'
 import { dayKey, parseDayKey } from '~/logic/daily.mjs'
 import { KEYS, loadRecords, loadSettings, loadStage, loadPlayedPieces, saveSettings, saveStage } from '~/logic/store'
-import { toggleTheme as coreToggle } from '../core/theme.mjs'
 import { t, tf } from '~/logic/locale'
-import parksData from '../core/parks.json'
 
 type View = 'daily' | 'browse' | 'stats' | 'help'
 
 const pieces = (corpus as any).pieces
+const footerText = `<a href="https://diuci.com/">${t('foot.brand')}</a> · 课文来自内容仓必背篇目 · 注释 CC BY 4.0 · 代码 MIT`
 const today = dayKey()
-
-// 顶栏乐园数据单源 core/parks.json（当前项按 hostname 判定）
-const PARKS = parksData.parks.map((p: any) => ({
-  ...p,
-  on: typeof location !== 'undefined' && p.href.includes(location.hostname),
-}))
-
-// 顶部菜单（v4.1）：小屏点开全部八站（含月冕/大作战——底栏不摆它们）；点外/Escape 收起
-const menuOpen = ref(false)
-function toggleMenu() { menuOpen.value = !menuOpen.value }
-onMounted(() => {
-  document.addEventListener('click', (e) => {
-    const n = e.target as Element | null
-    if (menuOpen.value && n && !n.closest('.dc-menu') && !n.closest('.dc-menu-btn')) menuOpen.value = false
-  })
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menuOpen.value = false })
-})
 
 const params = new URLSearchParams(location.search)
 const view = ref<View>((params.get('view') as View) || 'daily')
@@ -67,7 +51,6 @@ async function ensureReadings() {
 watch(settings, (v) => { if (v.showPinyin) ensureReadings() }, { immediate: true })
 const records = ref(loadRecords())
 const played = ref(loadPlayedPieces())
-const dark = ref(document.documentElement.dataset.theme === 'dark')
 const replayKey = ref(0)
 
 const mode = computed(() => (practicePiece.value ? 'practice' : 'daily'))
@@ -99,10 +82,6 @@ function backToDaily() {
   replayKey.value++
   history.replaceState(null, '', '?view=daily')
 }
-function toggleTheme() {
-  // 切换走统一核心 core/theme（PLAN-全站统一-v2 追加）：data-theme/双 class/地址栏色全由 core 管
-  dark.value = coreToggle() === 'dark'
-}
 function save() { saveSettings(settings.value) }
 function refreshRecords() { records.value = loadRecords(); played.value = loadPlayedPieces() }
 
@@ -116,57 +95,16 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 
 <template>
   <div class="shell">
-    <!-- 顶栏：结构与样式单源 core/chrome.css（PLAN-全站统一-v3）。
-         本站站内视图 tab（每日/浏览/战绩/说明）摆在牌子后，乐园整组靠右——
-         八项乐园的起点与主站、汉兜对齐。 -->
-    <header class="dc-nav">
-      <div class="dc-nav-in">
-      <a class="dc-brand" href="/">
-        <span class="dc-seal">{{ t('brand.mark') }}</span>
-        <span class="dc-brand-tx">
-          <span class="dc-brand-t">{{ t('brand.name') }}</span>
-          <span class="dc-brand-s">DIUCI</span>
-        </span>
-      </a>
-      <!-- 站内视图：与主站、汉兜、古诗文库同一组、同一顺序、同一措辞 -->
-      <nav class="nav">
+    <SiteHeader current-site="lian">
+      <template #tools>
+        <nav class="nav" aria-label="站内视图">
         <button :class="['tab', view === 'daily' ? 'on' : '']" @click="backToDaily">{{ t('nav.daily') }}</button>
         <button :class="['tab', view === 'browse' ? 'on' : '']" @click="view = 'browse'">{{ t('nav.browse') }}</button>
         <button :class="['tab', view === 'stats' ? 'on' : '']" @click="view = 'stats'">{{ t('nav.stats') }}</button>
         <button :class="['tab', view === 'help' ? 'on' : '']" @click="view = 'help'">{{ t('nav.help') }}</button>
       </nav>
-      <!-- 六个乐园：数据单源 core/parks.json（label 走词典 key，繁体由 i18n 接管），
-           样式单源 chrome.css 的 .dc-nav-links -->
-      <nav class="dc-nav-links" :aria-label="t('parks.aria')">
-        <a v-for="p in PARKS" :key="p.href" :href="p.href"
-           :aria-current="p.on ? 'page' : undefined" :class="{ on: p.on }">{{ t(p.key) }}</a>
-      </nav>
-      <button class="dc-menu-btn" type="button" :aria-label="t('parks.aria')" :title="t('parks.aria')"
-              :aria-expanded="menuOpen ? 'true' : 'false'" @click.stop="toggleMenu">
-        <svg class="i-bars" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 6.8h16M4 12h16M4 17.2h16"/>
-        </svg>
-        <svg class="i-x" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"/>
-        </svg>
-      </button>
-      <button class="dc-theme-btn" type="button" :title="dark ? t('theme.light') : t('theme.dark')" :aria-label="dark ? t('theme.light') : t('theme.dark')" @click="toggleTheme">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2"/>
-          <path d="M12 2.4v2.1M12 19.5v2.1M2.4 12h2.1M19.5 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/>
-        </svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/>
-        </svg>
-      </button>
-      <nav class="dc-menu" :hidden="!menuOpen" :aria-label="t('parks.aria')">
-        <div class="dc-menu-in">
-          <a v-for="p in PARKS" :key="p.href" :href="p.href"
-             :aria-current="p.on ? 'page' : undefined" :class="{ on: p.on }">{{ t(p.key) }}</a>
-        </div>
-      </nav>
-      </div>
-    </header>
+      </template>
+    </SiteHeader>
 
     <main class="main dc-page-in">
       <p v-if="badLink" class="notice">
@@ -255,20 +193,9 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
       </section>
     </main>
 
-    <footer class="dc-foot">
-      <div class="dc-foot-in">
-      <div class="dc-foot-l">
-        <a href="https://diuci.com/">{{ t('foot.brand') }}</a> · 课文来自内容仓必背篇目 · 注释 CC BY 4.0 · 代码 MIT ·
-        <a href="https://k12.diuci.com/legal">{{ t('help.legal') }}</a>
-      </div>
-      <nav :aria-label="t('parks.aria')">
-        <a v-for="p in PARKS" :key="p.href" :href="p.href">{{ p.label }}</a>
-        <a href="mailto:hi@diuci.com">hi@diuci.com</a>
-      </nav>
-      </div>
-    </footer>
+    <SiteFooter current-site="lian" :left-html="footerText" />
 
-    <TabBar />
+    <MobileTabBar current-site="lian" />
   </div>
 </template>
 

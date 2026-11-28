@@ -1,80 +1,20 @@
 {
-    "tokens":  "src/styles/tokens.css",
-    "tokensSha256":  "1dc7fa43afa870c3fde8b52f9e2b90b23d819d37dadde3dc79e1bdb6d5ae1985",
-    "css":  [
-                "src/styles/main.css",
-                "src/App.vue"
-            ],
-    "nav":  [
-                {
-                    "file":  "src/App.vue",
-                    "start":  "\u003cheader",
-                    "end":  "\u003c/header\u003e"
-                }
-            ],
-    "footer":  [
-                   {
-                       "file":  "src/App.vue",
-                       "start":  "\u003cfooter class=\"dc-foot\"\u003e",
-                       "end":  "\u003c/footer\u003e"
-                   }
-               ],
-    "sidebar":  [
-
-                ],
-    "parkOrder":  [
-                      {
-                          "file":  "src/App.vue",
-                          "start":  "\u003cheader",
-                          "end":  "\u003c/header\u003e"
-                      },
-                      {
-                          "file":  "src/App.vue",
-                          "start":  "\u003cfooter class=\"dc-foot\"\u003e",
-                          "end":  "\u003c/footer\u003e"
-                      },
-                      {
-                          "file":  "src/components/TabBar.vue",
-                          "start":  "\u003cnav class=\"dc-tabbar\" :aria-label=\"t(\u0027tabbar.aria\u0027)\"\u003e",
-                          "end":  "\u003c/nav\u003e"
-                      }
-                  ],
-    "legalLinks":  [
-                       "/legal"
-                   ],
-    "parks":  [
-                  "首页",
-                  "学古诗",
-                  "画甲骨",
-                  "连词",
-                  "猜谜",
-                  "汉兜",
-                  "月冕",
-                  "大作战"
-              ],
-    "themeBtnClass":  "dc-theme-btn",
-    "sidebarSelectors":  [
-                             ".dc-sidebar",
-                             ".VPSidebar"
-                         ],
-    "tabbarFiles":  [
-                        "core/tabbar.json"
-                    ],
-    "chrome":  {
-                   "noBlankLinks":  [
-                                        "src/App.vue",
-                                        "src/components/TabBar.vue"
-                                    ],
-                   "mustContain":  [
-                                       {
-                                           "file":  "src/App.vue",
-                                           "needle":  [
-                                                          "dc-nav-in",
-                                                          "dc-brand-tx",
-                                                          "dc-brand-s",
-                                                          "core/parks.json"
-                                                      ]
-                                       }
-                                   ]
-               }
+  "currentSite": "lian",
+  "shell": "spa",
+  "html": ["index.html"],
+  "dist": "dist",
+  "publicDir": "public",
+  "css": ["src/styles/main.css", "src/App.vue"],
+  "appFiles": ["src/App.vue", "src/main.ts"],
+  "required": [
+    { "file": "src/App.vue", "needles": ["SiteHeader", "SiteFooter", "MobileTabBar", "nav.daily", "nav.browse", "nav.stats", "nav.help", "GameView"] }
+  ],
+  "seo": {
+    "title": "连词成句 · 把必背课文连出来 | 丢词夺理",
+    "description": "连词成句：每天一段必背课文。在字块里连出相邻的字，找回每一句，再把它们排回原文顺序。小学到高中的必背篇目都能玩。",
+    "canonical": "https://lian.diuci.com/",
+    "schemaType": "Game",
+    "bodyHtml": "<main class=\"dc-page-in seo-shell\"><h1>连词成句</h1><p>每天一段必背课文，在字块里连出相邻的字，找回每一句，再把它们排回原文顺序。</p><section><h2>每日题</h2><p>按当天篇目连接句子、调整顺序并核对，记录连续完成天数。</p></section><section><h2>浏览与练习</h2><p>按小学、初中、高中选择篇目，随时回练；战绩与显示设置保留在本地。</p></section></main>",
+    "urls": ["https://lian.diuci.com/"]
+  }
 }
