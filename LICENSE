@@ -32,4 +32,4 @@ SOFTWARE.
 - 汉字读音：构建期由 pinyin 生成 src/data/readings.json，底层数据为 Unicode Unihan
   kMandarin，受 Unicode License 约束（unicode.org/license.txt）。
 
-完整说明见 <https://k12.diuci.com/legal/>。侵权通知：hi@diuci.com。
+完整说明见 <https://diuci.com/legal/>。侵权通知：hi@diuci.com。

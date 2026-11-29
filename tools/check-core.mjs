@@ -53,7 +53,7 @@ function run() {
     for (const name of ['SiteHeader', 'SiteFooter', 'MobileTabBar']) {
       if (!source.includes(`vendor/diuci-core/components/${name}.vue`)) problems.push('缺少核心组件 ' + name)
     }
-    if ((source.match(new RegExp(`current-site=["']${cfg.currentSite}["']`, 'g')) || []).length < 3) problems.push('三个外壳未全部指定 currentSite=' + cfg.currentSite)
+    if ((source.match(new RegExp(`current-site=["']${cfg.currentSite}["']`, 'g')) || []).length < 2) problems.push('顶栏与底栏未指定 currentSite=' + cfg.currentSite)
   }
   for (const rel of cfg.html) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8')

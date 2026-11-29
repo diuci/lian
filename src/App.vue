@@ -12,7 +12,6 @@ import { t, tf } from '~/logic/locale'
 type View = 'daily' | 'browse' | 'stats' | 'help'
 
 const pieces = (corpus as any).pieces
-const footerText = `<a href="https://diuci.com/">${t('foot.brand')}</a> · 课文来自内容仓必背篇目 · 注释 CC BY 4.0 · 代码 MIT`
 const today = dayKey()
 
 const params = new URLSearchParams(location.search)
@@ -95,18 +94,15 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 
 <template>
   <div class="shell">
-    <SiteHeader current-site="lian">
-      <template #tools>
-        <nav class="nav" aria-label="站内视图">
+    <SiteHeader current-site="lian" />
+
+    <main class="main dc-page-in">
+      <nav class="nav view-nav" aria-label="站内视图">
         <button :class="['tab', view === 'daily' ? 'on' : '']" @click="backToDaily">{{ t('nav.daily') }}</button>
         <button :class="['tab', view === 'browse' ? 'on' : '']" @click="view = 'browse'">{{ t('nav.browse') }}</button>
         <button :class="['tab', view === 'stats' ? 'on' : '']" @click="view = 'stats'">{{ t('nav.stats') }}</button>
         <button :class="['tab', view === 'help' ? 'on' : '']" @click="view = 'help'">{{ t('nav.help') }}</button>
       </nav>
-      </template>
-    </SiteHeader>
-
-    <main class="main dc-page-in">
       <p v-if="badLink" class="notice">
         {{ tf('notice.badLink', { id: badLink }) }}
         {{ t('notice.maybeVersion') }}<a href="#" @click.prevent="view = 'browse'">{{ t('notice.browse') }}</a>{{ t('notice.pickTail') }}
@@ -187,13 +183,12 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
         </ol>
         <p class="lead">
           {{ t('help.lead') }}
-          <a href="https://k12.diuci.com/legal">{{ t('help.legal') }}</a> ·
-          <a href="mailto:hi@diuci.com">hi@diuci.com</a>
+          <a href="https://diuci.com/legal/">{{ t('help.legal') }}</a>
         </p>
       </section>
     </main>
 
-    <SiteFooter current-site="lian" :left-html="footerText" />
+    <SiteFooter />
 
     <MobileTabBar current-site="lian" />
   </div>
@@ -217,6 +212,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
   .dc-brand-tx{display:none}
 }
 .nav{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.view-nav{max-width:760px;margin:12px auto 0;padding:0 var(--dc-gutter)}
 .nav::-webkit-scrollbar{display:none}
 .tab{flex:none}
 /* 本站顶栏比别站多一组视图 tab，乐园整组 ≤1080px 让位（chrome 的 768 断点之上） */

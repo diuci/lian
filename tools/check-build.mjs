@@ -14,7 +14,7 @@ const ANCHORS = [
   '<title>连词成句 · 把必背课文连出来 | 丢词夺理</title>',
   'lian.diuci.com',
   'dc-theme',
-  'https://k12.diuci.com/legal',
+  'https://diuci.com/legal/',
   'https://handle.diuci.com/',
   'https://diuci.com/',
 ]

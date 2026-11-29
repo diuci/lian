@@ -102,4 +102,4 @@ CI 那台机器按 UTC 算今天 —— 差一天是允许的，晚两天以上�
 ## 许可
 
 代码 MIT（见 LICENSE）。课文原文属公有领域，选篇与切句编排 CC BY 4.0。
-完整说明：<https://k12.diuci.com/legal/>。侵权通知：hi@diuci.com。
+完整说明：<https://diuci.com/legal/>。侵权通知：hi@diuci.com。

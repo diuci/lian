@@ -21,7 +21,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': seo.schemaType, name: seo.title.split(' · ')[0], description: seo.description, url: seo.canonical, applicationCategory: 'Game', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' } },
 ]
 const meta = `${META_START}\n<meta name="theme-color" content="#f4ede0" id="metaTheme">\n${renderMeta({ title: seo.title, description: seo.description, canonical: seo.canonical, image: seo.image || '', type: 'website', jsonLd })}\n<script>${THEME_BOOTSTRAP}</script>\n${META_END}`
-const body = `${BODY_START}\n${renderHeader({ currentSite: cfg.currentSite })}\n${seo.bodyHtml}\n${renderFooter({ currentSite: cfg.currentSite, leftHtml: '<a href="https://diuci.com/">丢词夺理 diuci.com</a> · 注释 CC BY 4.0 · 代码 MIT' })}\n${renderTabBar({ currentSite: cfg.currentSite })}\n${BODY_END}`.replace(/[ \t]+$/gm, '')
+const body = `${BODY_START}\n${renderHeader({ currentSite: cfg.currentSite })}\n${seo.bodyHtml}\n${renderFooter()}\n${renderTabBar({ currentSite: cfg.currentSite })}\n${BODY_END}`.replace(/[ \t]+$/gm, '')
 const robots = renderRobots({ origin })
 const sitemap = renderSitemap(seo.urls.map(loc => ({ loc: new URL(loc).href })))
 function replaceBlock(html, start, end, value) {
