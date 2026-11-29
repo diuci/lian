@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env node
-// 本地 vendor 哈希 + 统一核心七站契约。锁文件由 ../diuci-core/tools/sync.mjs 生成。
+// 本地 vendor 哈希 + 统一核心八站契约。锁文件由 ../diuci-core/tools/sync.mjs 生成。
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -8,7 +8,7 @@ import { renderFooter, renderHeader, renderTabBar } from '../vendor/diuci-core/r
 import { THEME_BOOTSTRAP } from '../vendor/diuci-core/runtime/theme.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const IDS = ['home', 'k12', 'ciju', 'jiagu', 'lian', 'zimi', 'handle']
+const IDS = ['home', 'k12', 'ciju', 'jiagu', 'lian', 'zimi', 'handle', 'play']
 const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 function walk(dir) {
   if (!fs.existsSync(dir)) return []
@@ -28,7 +28,7 @@ export function lockProblems(lock, files) {
 }
 export function sitesProblems(sites) {
   const problems = []
-  if (JSON.stringify(sites.map(site => site.id)) !== JSON.stringify(IDS)) problems.push('统一核心必须恰好包含按序排列的七站')
+  if (JSON.stringify(sites.map(site => site.id)) !== JSON.stringify(IDS)) problems.push('统一核心必须恰好包含按序排列的八站')
   const ciju = sites.find(site => site.id === 'ciju')
   if (ciju?.label !== '好词好句' || ciju?.shortLabel !== '词句') problems.push('顶栏/底栏词句标签不符合定稿')
   if (/moon|inkwave|月冕|大作战/i.test(JSON.stringify(sites))) problems.push('统一核心包含已排除站点')
@@ -61,7 +61,7 @@ function run() {
     if (!html.includes('domain=.diuci.com') || !html.includes("'dc-theme'")) problems.push(rel + ' 主题 cookie 必须是 dc-theme/.diuci.com')
   }
   if (problems.length) throw new Error(problems.join('\n'))
-  console.log(`[ok] check-core：${lock.version} vendor 哈希一致，七站/组件/主题契约通过`)
+  console.log(`[ok] check-core：${lock.version} vendor 哈希一致，八站/组件/主题契约通过`)
 }
 function selftest() {
   const files = { 'a.mjs': 'a'.repeat(64) }
@@ -71,11 +71,11 @@ function selftest() {
   if (!lockProblems(lock, { 'a.mjs': 'b'.repeat(64) }).length) problems.push('哈希篡改没抓到')
   if (!lockProblems(lock, { ...files, 'extra.mjs': 'x' }).length) problems.push('多余 vendor 文件没抓到')
   const sites = JSON.parse(fs.readFileSync(new URL('../vendor/diuci-core/config/sites.json', import.meta.url), 'utf8')).sites
-  if (sitesProblems(sites).length) problems.push('七站好例被误报')
+  if (sitesProblems(sites).length) problems.push('八站好例被误报')
   if (!sitesProblems(sites.map(site => site.id === 'ciju' ? { ...site, shortLabel: '好词好句' } : site)).length) problems.push('移动标签错误没抓到')
   if (!sitesProblems([...sites, { id: 'moon' }]).length) problems.push('月冕回流没抓到')
   if (problems.length) throw new Error(problems.join('\n'))
-  console.log('[ok] check-core --selftest：哈希与七站契约坏例全部抓到')
+  console.log('[ok] check-core --selftest：哈希与八站契约坏例全部抓到')
 }
 if (process.argv.includes('--selftest')) selftest()
 else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

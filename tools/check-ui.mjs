@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 站点业务 UI 闸门：核心七站契约由 check-core 负责，这里只查本地接入与业务按钮。
+// 站点业务 UI 闸门：核心八站契约由 check-core 负责，这里只查本地接入与业务按钮。
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -60,5 +60,5 @@ if (process.argv.includes('--selftest')) {
 } else {
   const problems = uiProblems(cfg, docs, tokenNames)
   if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1 }
-  else console.log('[ok] check-ui：核心外壳接入、业务按钮与七站边界通过')
+  else console.log('[ok] check-ui：核心外壳接入、业务按钮与八站边界通过')
 }
