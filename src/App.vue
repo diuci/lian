@@ -228,7 +228,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
   font-size:13.5px;color:var(--ink-soft);line-height:1.7
 }
 .notice a{color:var(--cinnabar)}
-.panel{max-width:640px;margin:0 auto;padding:16px}
+.panel{max-width:var(--dc-container);margin:0 auto;padding:var(--dc-card-pad)}
 .panel h2{font-family:var(--round);font-size:21px;margin:0 0 6px}
 .panel h3{font-family:var(--round);font-size:15px;margin:16px 0 8px}
 .lead{color:var(--ink-soft);font-size:13.5px;margin:0 0 14px}

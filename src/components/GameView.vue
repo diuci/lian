@@ -172,7 +172,8 @@ defineExpose({ game })
 </template>
 
 <style scoped>
-.game{max-width:640px;margin:0 auto;padding:0 20px}
+.game{max-width:var(--dc-container);margin:0 auto;padding:0 var(--dc-gutter)}
+.game > *{max-width:760px;margin-inline:auto}
 .meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin:14px 0 16px}
 .badge{
   display:inline-block;font-size:11.5px;letter-spacing:.12em;color:var(--cinnabar);
