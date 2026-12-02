@@ -7,6 +7,7 @@ const props = defineProps<{
   phase: 'find' | 'order' | 'done'
   order: number[]
   picked: number
+  wrongAt?: number
   readings: Record<string, { common: string }>
   showTarget: boolean
   showPinyin: boolean
@@ -54,7 +55,7 @@ function pinyin(unitIndex: number) {
         <li
           v-for="(u, i) in order"
           :key="i"
-          :class="['row', 'swappable', picked === i ? 'picked' : '', phase === 'done' ? 'done' : '']"
+          :class="['row', 'swappable', picked === i ? 'picked' : '', wrongAt === i ? 'wrong' : '', phase === 'done' ? 'done' : '']"
           :data-unit="u"
           :data-pos="i"
           @click="emit('pick', i)"
@@ -83,6 +84,7 @@ function pinyin(unitIndex: number) {
 }
 .row.done{border-color:var(--celadon);background:var(--wash-3)}
 .row.picked{border-color:var(--cinnabar);background:var(--wash-2)}
+.row.wrong{border-color:var(--gold);background:var(--wash-1);box-shadow:inset 3px 0 0 var(--gold)}
 .no{
   flex:none;width:18px;font-size:12px;color:var(--ink-faint);
   font-family:var(--serif);padding-top:2px

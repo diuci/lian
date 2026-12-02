@@ -110,6 +110,27 @@ describe('玩法', () => {
     expect(verifyPuzzle(g.puzzle, g.units)).toEqual([])
     expect(() => puzzleFor([], '2026-10-06')).toThrow()
   })
+  it('重复文本块互换不算排错（按渲染文本判，不按对象身份判）', () => {
+    const dup = { id: 'dup', title: '重复', author: '无', dynasty: '', stage: '小学', grade: 1, volume: '',
+      parts: [{ index: 0, chars: 31, units: ['甲乙丙丁戊己庚', '甲乙丙丁戊己庚', '辛壬癸子丑寅卯', '辰巳午未申酉戌'] }] }
+    const g = useGame([dup], '2026-10-06', { pieceId: 'dup', part: 0 })
+    for (const path of g.solutionPaths()) { for (const c of path) g.tap(c); g.commit() }
+    expect(g.found.value.length).toBe(g.units.length)
+    g.order.value = [1, 0, 2, 3]
+    expect(g.checkOrder()).toBe(true)
+    expect(g.phase.value).toBe('done')
+  })
+  it('连错时记下所连文本和首个错位位置', () => {
+    const g = useGame(corpus.pieces, '2026-10-06', { pieceId: 'xinliang', part: 0 })
+    // 少连一格：拼出来是好句子的前缀，但还不是任何一句
+    const path = g.solutionPaths()[0]
+    for (const c of path.slice(0, -1)) g.tap(c)
+    const text = g.currentString.value
+    const r = g.commit()
+    expect(r.ok).toBe(false)
+    expect(g.lastWrong.value).toBe(text)
+    expect(g.wrongCharAt.value).toBeGreaterThanOrEqual(0)
+  })
   it('冻在记录里的日子，回放必须是记录里那一篇那一段', () => {
     const withHistory = {
       ...corpus,

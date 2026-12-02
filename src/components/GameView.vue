@@ -16,7 +16,10 @@ const props = defineProps<{
   showPinyin: boolean
   pick?: { pieceId: string, part?: number }
 }>()
-const emit = defineEmits<{ (e: 'replay'): void }>()
+const emit = defineEmits<{
+  (e: 'replay'): void
+  (e: 'nextPart', v: { pieceId: string, part: number }): void
+}>()
 
 const game = useGame(props.source, props.day, props.pick)
 const picked = ref(-1)
@@ -24,6 +27,12 @@ const copied = ref(false)
 const shareBox = ref('')
 const shareRef = ref<unknown>(null)
 const orderWrong = ref(false)
+const totalParts = computed(() => Array.isArray(game.piece.parts) ? game.piece.parts.length : 1)
+const hasNextPart = computed(() => game.part + 1 < totalParts.value)
+const partLabel = computed(() => totalParts.value > 1
+  ? tf('game.partXY', { n: game.part + 1, total: totalParts.value })
+  : '')
+const wrongChars = computed(() => Array.from(game.lastWrong.value))
 
 const pieceLabel = computed(() => {
   const p = game.piece
@@ -40,7 +49,7 @@ function tap(cell: number) {
   game.tap(cell)
   // 连对了就当场认出来，不用玩家再按一次按钮
   const s = game.currentString.value
-  if (s && game.units.includes(s) && !game.found.value.includes(game.units.indexOf(s))) game.commit()
+  if (s && game.findTarget(s) >= 0) game.commit()
 }
 
 function pick(i: number) {
@@ -73,12 +82,21 @@ function check() {
 }
 
 async function share() {
+  // 练习分享必须把「哪一篇、哪一段」一起带出去：只给 ?d= 的话，
+  // 接收端会还原成那天的每日题，练的根本不是同一首。
+  const url = new URL('/', location.origin)
+  url.searchParams.set('d', game.day)
+  if (props.mode === 'practice' || props.pick) {
+    url.searchParams.set('view', 'daily')
+    url.searchParams.set('p', game.piece.id)
+    url.searchParams.set('part', String(game.part))
+  }
   const text = shareText({
     day: game.day, pieceId: game.piece.id, title: game.piece.title, part: game.part,
     units: game.units.length, chars: game.units.join('').length,
     mistakes: game.mistakes.value, orderAttempts: game.orderAttempts.value,
     seconds: game.seconds.value, solved: game.phase.value === 'done', mode: props.mode,
-  }, location.origin + '/?d=' + game.day)
+  }, url.toString())
   try {
     await navigator.clipboard.writeText(text)
     copied.value = true
@@ -111,8 +129,11 @@ defineExpose({ game })
     <header class="meta">
       <div class="meta-l">
         <span class="badge">{{ tf(mode === 'daily' ? 'game.badgeDaily' : 'game.badgePractice', { day }) }}</span>
-        <h2>{{ pieceLabel.title }}<em v-if="pieceLabel.part">{{ tf('game.partN', { n: pieceLabel.part + 1 }) }}</em></h2>
-        <p class="who">{{ pieceLabel.who }} · {{ pieceLabel.where }}</p>
+        <h2>{{ pieceLabel.title }}<em v-if="partLabel">{{ partLabel }}</em></h2>
+        <p class="who">
+          {{ pieceLabel.who }} · {{ pieceLabel.where }}
+          <button v-if="partLabel && game.part > 0" class="linkbtn" @click="emit('nextPart', { pieceId: game.piece.id, part: 0 })">{{ t('game.whole') }}</button>
+        </p>
       </div>
       <div class="meta-r">
         <span>{{ tf('game.unitsChars', { units: game.units.length, chars: game.units.join('').length }) }}</span>
@@ -120,6 +141,11 @@ defineExpose({ game })
         <span v-if="game.phase.value === 'done'">{{ fmtTime(game.seconds.value) }}</span>
       </div>
     </header>
+
+    <p v-if="game.piece.dropped && game.piece.dropped.length" class="dropped">
+      {{ t('game.dropped') }}
+      <span v-for="d in game.piece.dropped" :key="d.index">{{ tf('game.droppedPart', { n: d.index + 1, chars: d.chars, why: d.reason }) }}</span>
+    </p>
 
     <BoardGrid
       :cols="game.puzzle.cols"
@@ -138,15 +164,26 @@ defineExpose({ game })
       <template v-if="game.phase.value === 'find'">
         <button class="btn ghost" :disabled="!game.path.value.length" @click="game.undo()">{{ t('game.undo') }}</button>
         <button class="btn ghost" :disabled="!game.path.value.length" @click="game.clearPath()">{{ t('game.clear') }}</button>
-        <span class="cur">{{ game.currentString.value || t('game.hintPath') }}</span>
+        <span class="cur">
+          {{ game.currentString.value || t('game.hintPath') }}
+          <span v-if="game.lastWrong.value" class="wrongline">
+            {{ t('game.lastWrong') }}<span v-for="(ch, i) in wrongChars" :key="i" :class="['lc', i === game.wrongCharAt.value ? 'bad' : '']">{{ ch }}</span>
+            <em v-if="game.wrongCharAt.value >= 0">{{ tf('game.wrongAt', { n: game.wrongCharAt.value + 1 }) }}</em>
+          </span>
+        </span>
         <button class="btn" :disabled="!game.path.value.length" @click="game.commit()">{{ t('game.commit') }}</button>
       </template>
       <template v-else-if="game.phase.value === 'order'">
-        <span class="cur">{{ orderWrong ? t('game.orderWrong') : t('game.orderHint') }}</span>
+        <span class="cur" :class="orderWrong ? 'wrongline' : ''">
+          {{ orderWrong
+            ? (game.wrongAt.value >= 0 ? tf('game.orderWrongAt', { n: game.wrongAt.value + 1 }) : t('game.orderWrong'))
+            : t('game.orderHint') }}
+        </span>
         <button class="btn" @click="check">{{ t('game.checkOrder') }}</button>
       </template>
       <template v-else>
         <span class="cur okline">{{ tf('game.finished', { mistakes: game.mistakes.value, orders: game.orderAttempts.value }) }}</span>
+        <button v-if="hasNextPart" class="btn ghost" @click="emit('nextPart', { pieceId: game.piece.id, part: game.part + 1 })">{{ t('game.nextPart') }}</button>
         <button class="btn ghost" @click="share">{{ copied ? t('game.copied') : t('game.share') }}</button>
         <button class="btn" @click="emit('replay')">{{ t('game.another') }}</button>
       </template>
@@ -163,6 +200,7 @@ defineExpose({ game })
       :phase="game.phase.value"
       :order="game.order.value"
       :picked="picked"
+      :wrong-at="game.wrongAt.value"
       :readings="readings"
       :show-target="showTarget"
       :show-pinyin="showPinyin"
@@ -184,9 +222,15 @@ defineExpose({ game })
 .who{margin:0;font-size:13px;color:var(--ink-soft)}
 .meta-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12.5px;color:var(--ink-faint)}
 .mis{color:var(--gold)}
+.dropped{font-size:12.5px;color:var(--ink-soft);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.dropped span{display:inline-block;margin-left:8px;color:var(--gold)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .cur{flex:1;min-width:160px;font-size:13.5px;color:var(--ink-soft);font-family:var(--brush);font-size:16px}
 .okline{color:var(--celadon)}
+.wrongline{display:block;font-family:var(--serif);font-size:12.5px;color:var(--ink-soft)}
+.wrongline .lc.bad{color:var(--cinnabar);border-bottom:2px solid var(--cinnabar);font-weight:600}
+.wrongline em{font-style:normal;color:var(--cinnabar);margin-left:6px}
+.linkbtn{border:0;background:none;color:var(--cinnabar);cursor:pointer;font-size:12.5px;padding:0 0 0 8px;text-decoration:underline}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .share-box{display:block;margin-top:10px}
 .share-box span{display:block;font-size:12.5px;color:var(--ink-faint);margin-bottom:6px}

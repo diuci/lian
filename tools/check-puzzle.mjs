@@ -8,12 +8,33 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import seedrandom from 'seedrandom'
-import { PuzzleError, boardFor, makePuzzle, verifyPuzzle } from '../src/logic/layout.mjs'
+import { PuzzleError, boardFor, charsOf, makePuzzle, verifyPuzzle } from '../src/logic/layout.mjs'
 import { DAY_MS, dayKey, parseDayKey, puzzleFor } from '../src/logic/daily.mjs'
-import { checkHistory } from './sync-corpus.mjs'
+import { checkHistory, textLinesFor } from './sync-corpus.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CORPUS = resolve(HERE, '../src/data/corpus.json')
+const CONTENT_ROOT = process.env.CONTENT_ROOT || resolve(HERE, '../../k12-chinese-poetry')
+const SOURCE = resolve(CONTENT_ROOT, 'data/poems.json')
+const HAN = /\p{Script=Han}/u
+
+/** 原诗的汉字串：和 splitUnits 的口径一致（只留汉字，按码位取字）。 */
+function hanOf(lines) {
+  return (Array.isArray(lines) ? lines : [])
+    .flatMap((x) => charsOf(x).filter((c) => HAN.test(c))).join('')
+}
+/** 内容仓 id → 这篇真正要连的汉字串。 */
+function sourceTexts() {
+  const data = JSON.parse(readFileSync(SOURCE, 'utf8'))
+  const map = new Map()
+  for (const poem of data.poems) map.set(poem.id, hanOf(textLinesFor(poem).lines))
+  return map
+}
+/** 文本串判序：重复文本块互换位置不算错。判分必须走这一条，不是比索引。 */
+export function textOrderOk(units, order) {
+  return order.map((i) => units[i]).join('') === units.join('')
+}
+export function indexOrderOk(order) { return order.every((u, i) => u === i) }
 
 function loadCorpus() {
   try { return JSON.parse(readFileSync(CORPUS, 'utf8')) }
@@ -23,12 +44,36 @@ function loadCorpus() {
 export function run(days = 30) {
   const corpus = loadCorpus()
   const problems = []
+  let sources
+  try { sources = sourceTexts() }
+  catch (e) { problems.push('读不到内容仓原文：' + SOURCE + '（' + e.message + '）'); sources = new Map() }
   let boards = 0
+  let duplicateBoards = 0
   const colsHist = {}
   let maxRows = 0
   let maxChars = 0
 
   for (const piece of corpus.pieces) {
+    const units = piece.parts.flatMap((p) => p.units)
+    const joined = units.join('')
+    const want = sources.get(piece.id)
+    if (want === undefined) problems.push(piece.title + '：内容仓里找不到这篇的原文')
+    else if (joined !== want) problems.push(piece.title + '：盘面拼接文本不等于原诗汉字串（盘面 '
+      + joined.length + ' 字，原诗 ' + want.length + ' 字）')
+    // 重复文本块：按索引判会误伤，按渲染文本判不会。这里把这条结论钉成断言。
+    const seen = new Map()
+    for (let i = 0; i < units.length; i++) {
+      const dup = seen.get(units[i])
+      if (dup !== undefined) {
+        duplicateBoards++
+        const order = units.map((_, k) => k)
+        order[dup] = i; order[i] = dup
+        if (!textOrderOk(units, order) || indexOrderOk(order))
+          problems.push(piece.title + '：重复文本块互换后被误判（索引 ' + dup + '/' + i + '）')
+        break
+      }
+      seen.set(units[i], i)
+    }
     for (const part of piece.parts) {
       boards++
       const seed = 'lian:check:' + piece.id + ':' + part.index
@@ -78,6 +123,7 @@ export function run(days = 30) {
   }
   console.log('[ok] 盘面体检通过：' + boards + ' 个盘面（' + corpus.pieces.length + ' 篇 / '
     + corpus.contentVersion + '），最大 ' + maxChars + ' 字、最多 ' + maxRows + ' 行')
+  console.log('     逐篇拼接文本等于原诗汉字串；' + duplicateBoards + ' 篇含重复文本块，互换不误判')
   console.log('     列数分布：' + Object.entries(colsHist).sort((a, b) => a[0] - b[0])
     .map(([c, n]) => c + ' 列 ' + n).join(' · '))
   console.log('     最近 ' + days + ' 天的每日题都能生成，且可复现')
@@ -106,6 +152,16 @@ function selftest() {
     console.error('[!!] 外来字没被抓到'); return 1
   }
   cases.push('外来字被抓')
+  // 重复文本块互换：按对象身份判会错，按渲染文本判必须不误伤
+  const dupUnits = ['甲乙丙丁戊己庚', '甲乙丙丁戊己庚', '辛壬癸子丑寅卯', '辰巳午未申酉戌']
+  const dupOrder = [1, 0, 2, 3]
+  if (!textOrderOk(dupUnits, dupOrder) || indexOrderOk(dupOrder)) {
+    console.error('[!!] 重复文本块互换被误判'); return 1
+  }
+  if (textOrderOk(dupUnits, [0, 2, 1, 3])) {
+    console.error('[!!] 真正排错的顺序没被抓到'); return 1
+  }
+  cases.push('重复文本块不误判')
   // 空快照必须抛错，不能返回一个「看起来没问题」的结果
   try { puzzleFor([], '2026-01-01'); console.error('[!!] 空快照没有抛错'); return 1 }
   catch { cases.push('空快照抛错') }

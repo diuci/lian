@@ -46,6 +46,11 @@ export function textLinesFor(poem) {
   return { lines: mingju, source: 'mingju' }
 }
 
+/** 段的原始描述（连同 ok/reason）；dropped 与快照都要用它，不能用过滤后的 parts。 */
+function allPartsOf(parts) {
+  return parts.map((p) => ({ index: p.index, units: p.units, chars: p.chars, ok: p.ok, reason: p.reason }))
+}
+
 /** 一篇 → 可玩的段；不可玩给出原因，不静默丢掉。 */
 export function buildPiece(poem) {
   const picked = textLinesFor(poem)
@@ -61,13 +66,16 @@ export function buildPiece(poem) {
     return { index: i, units: u, chars: u2.chars, ok: fits, reason: fits ? u2.reason : '这一段 ' + u2.chars + ' 字，超过盘面容量 ' + MAX_CHARS }
   })
   const usable = parts.filter((p) => p.ok)
-  if (!usable.length) return { ok: false, reason: '每一段都不够玩', parts, textSource: picked.source }
+  // allParts 保留被剔除的段：dropped 必须记「原本切出了哪几段」，
+  // 只拿过滤后的 parts 去看，永远看不到被丢的那一段。
+  if (!usable.length) return { ok: false, reason: '每一段都不够玩', parts: allPartsOf(parts), textSource: picked.source }
   return {
     ok: true,
     reason: '',
     textSource: picked.source,
     playedChars: whole.chars,
     parts: usable.map((p) => ({ index: p.index, units: p.units, chars: p.chars })),
+    allParts: allPartsOf(parts),
     totalUnits: units.length,
     totalChars: whole.chars,
   }
@@ -109,7 +117,7 @@ export function buildSnapshot() {
       // 玩的是全文还是必背单元，跟着每篇写清楚：读者问「这段是不是课文」时有据可查
       textSource: built.textSource,
       // 切出来太长、装不进盘面的段：不静默丢，写下为什么丢
-      dropped: (built.parts || []).filter((p) => !p.ok).map((p) => ({ index: p.index, chars: p.chars, reason: p.reason })),
+      dropped: (built.allParts || []).filter((p) => !p.ok).map((p) => ({ index: p.index, chars: p.chars, reason: p.reason })),
     })
   }
   pieces.sort((a, b) => a.stage.localeCompare(b.stage, 'zh')
@@ -260,6 +268,15 @@ function selftest() {
     if (r.parts.some((p) => p.chars > 96)) return '有一段超过 96 字'
     const flat = r.parts.flatMap((p) => p.units).join('')
     return flat.length === r.totalChars ? true : '切段后字数对不上'
+  })
+  add('dropped 取自未过滤段', () => {
+    const line = '之'.repeat(90) + '，' + Array.from({ length: 6 }, () => '甲乙丙丁戊').join('，') + '。'
+    const r = buildPiece({ id: 'drop', title: '掉段', linesPunct: [line] })
+    if (!r.ok) return '样本本该可玩：' + r.reason
+    const bad = (r.allParts || []).filter((p) => !p.ok)
+    if (bad.length !== 1) return '没记下被剔除的那一段'
+    if (r.parts.some((p) => p.index === bad[0].index)) return '被剔除的段混进了可玩段'
+    return true
   })
   add('半角标点也拆', () => {
     const r = buildPiece({ id: 'p', title: '标点', linesPunct: ['a,b,c,d,e,f,g,h,i,j,k,l'.replace(/[a-z]/g, '字')] })

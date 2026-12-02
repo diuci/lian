@@ -1,7 +1,7 @@
 {
   "contentVersion": "2026.10.03",
-  "sourceSha256": "4a43ba2b0afd3cfbc87f6e703668f23a91aa05099f8aa65617ce3f31c0b4609d",
-  "count": 2396,
+  "sourceSha256": "bd63c0698007f22a44deda26a93ab0a91671602b72769e31d6d17c4177afcb3e",
+  "count": 2392,
   "chars": {
     "一": {
       "readings": [
@@ -753,12 +753,6 @@
         "jiā"
       ],
       "common": "jiā"
-    },
-    "佾": {
-      "readings": [
-        "yì"
-      ],
-      "common": "yì"
     },
     "使": {
       "readings": [
@@ -1919,12 +1913,6 @@
         "wò"
       ],
       "common": "wò"
-    },
-    "卫": {
-      "readings": [
-        "wèi"
-      ],
-      "common": "wèi"
     },
     "印": {
       "readings": [
@@ -10565,12 +10553,6 @@
       ],
       "common": "wǎng"
     },
-    "罕": {
-      "readings": [
-        "hǎn"
-      ],
-      "common": "hǎn"
-    },
     "罗": {
       "readings": [
         "luó"
@@ -12590,12 +12572,6 @@
         "bài"
       ],
       "common": "bài"
-    },
-    "货": {
-      "readings": [
-        "huò"
-      ],
-      "common": "huò"
     },
     "质": {
       "readings": [

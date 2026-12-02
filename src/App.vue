@@ -6,7 +6,7 @@ import SiteFooter from '../vendor/diuci-core/components/SiteFooter.vue'
 import MobileTabBar from '../vendor/diuci-core/components/MobileTabBar.vue'
 import corpus from '~/data/corpus.json'
 import { dayKey, parseDayKey } from '~/logic/daily.mjs'
-import { KEYS, loadRecords, loadSettings, loadStage, loadPlayedPieces, saveSettings, saveStage } from '~/logic/store'
+import { KEYS, fmtTime, loadRecords, loadSettings, loadStage, loadPlayedPieces, saveSettings, saveStage } from '~/logic/store'
 import { t, tf } from '~/logic/locale'
 
 type View = 'daily' | 'browse' | 'stats' | 'help'
@@ -81,6 +81,12 @@ function backToDaily() {
   replayKey.value++
   history.replaceState(null, '', '?view=daily')
 }
+/** 从第 X 段跳到第 Y 段（连完整篇 / 下一段）：仍走练习模式，不碰每日题记录。 */
+function playPart(v: { pieceId: string, part: number }) {
+  const p = pieceById.get(v.pieceId)
+  if (!p) return
+  play(p, v.part)
+}
 function save() { saveSettings(settings.value) }
 function refreshRecords() { records.value = loadRecords(); played.value = loadPlayedPieces() }
 
@@ -88,6 +94,17 @@ watch(view, (v) => { if (v === 'stats') refreshRecords() })
 
 const solvedCount = computed(() => records.value.days.filter((d: any) => d.solved).length)
 const dailyCount = computed(() => records.value.days.filter((d: any) => d.mode === 'daily').length)
+/** 本篇最好：同一篇（含各段、每日与练习）历来连成用时最短的一条。 */
+const bestTime = computed(() => {
+  const m = new Map<string, number>()
+  for (const r of records.value.days) {
+    if (!r.solved || !(Number(r.seconds) > 0)) continue
+    const prev = m.get(r.pieceId)
+    if (prev === undefined || r.seconds < prev) m.set(r.pieceId, r.seconds)
+  }
+  return m
+})
+const orderCount = (r: any) => Math.max(0, Number(r.orderAttempts) || 0)
 
 onMounted(() => { if (view.value === 'stats') refreshRecords() })
 </script>
@@ -118,11 +135,16 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
         :show-target="settings.showTarget"
         :show-pinyin="settings.showPinyin"
         @replay="backToDaily"
+        @next-part="playPart"
       />
 
       <section v-else-if="view === 'browse'" class="panel">
         <h2>{{ t('browse.title') }}</h2>
         <p class="lead">{{ tf('browse.lead', { count: corpus.count }) }}</p>
+        <p v-if="corpus.skipped && corpus.skipped.length" class="dim excluded">
+          {{ t('browse.skipped') }}
+          <span v-for="s in corpus.skipped" :key="s.id">{{ s.title }}：{{ s.reason }}</span>
+        </p>
         <div class="stages">
           <button v-for="s in ['小学', '初中', '高中']" :key="s"
             :class="['pill', stage === s ? 'on' : '']" @click="setStage(s)">{{ s }}</button>
@@ -164,6 +186,8 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
             <span class="dim">{{ r.mode === 'daily' ? r.day : t('stats.practice') }}</span>
             <b>{{ titleOf(r) }}</b>
             <span class="dim">{{ tf('stats.line', { units: r.units, mistakes: r.mistakes, state: r.solved ? t('stats.done') : t('stats.undone') }) }}</span>
+            <span class="dim">{{ tf('stats.time', { time: fmtTime(Number(r.seconds) || 0) }) }} · {{ tf('stats.orders', { n: orderCount(r) }) }}</span>
+            <span v-if="bestTime.has(r.pieceId)" class="dim">{{ tf('stats.best', { time: fmtTime(bestTime.get(r.pieceId)!) }) }}</span>
           </li>
           <li v-if="!records.days.length" class="dim">{{ t('stats.empty') }}</li>
         </ul>
@@ -229,6 +253,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 .panel h3{font-family:var(--round);font-size:15px;margin:16px 0 8px}
 .lead{color:var(--ink-soft);font-size:13.5px;margin:0 0 14px}
 .dim{color:var(--ink-faint);font-size:12.5px}
+.excluded span{display:inline-block;margin-right:10px}
 .stages{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .pill{
   border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
@@ -254,7 +279,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 .nums b{display:block;font-family:var(--round);font-size:24px}
 .nums span{font-size:12px;color:var(--ink-faint)}
 .recent{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.recent li{display:flex;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding:6px 0}
+.recent li{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding:6px 0}
 .opt{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0}
 .rules{padding-left:18px;line-height:1.9;font-size:14.5px}
 .rules b{font-family:var(--round)}

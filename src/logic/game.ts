@@ -57,6 +57,8 @@ export function useGame(source: any, day: string, pick?: { pieceId: string, part
   const elapsed = ref(0)
   const flash = ref<'ok' | 'mis' | ''>('')
   const lastWrong = ref('')
+  const wrongCharAt = ref(-1)   // 最近一次连错：文本里第一个和原句对不上的位置
+  const wrongAt = ref(-1)       // 最近一次核对顺序：第一个排错的位置
 
   const foundSet = computed(() => new Set(found.value))
   const lockedCells = computed(() => {
@@ -102,18 +104,45 @@ export function useGame(source: any, day: string, pick?: { pieceId: string, part
     setTimeout(() => { if (flash.value === kind) flash.value = '' }, 420)
   }
 
+  /** 连错时定位：取最长公共前缀，返回其后第一个对不上的下标（等于文本长度表示还缺字）。 */
+  function firstMismatchAt(text: string, lines: string[], stillLooking: (i: number) => boolean) {
+    let best = 0
+    lines.forEach((line, i) => {
+      if (!stillLooking(i)) return
+      let n = 0
+      while (n < line.length && n < text.length && line[n] === text[n]) n++
+      if (n > best) best = n
+    })
+    return best
+  }
+
+  /** 这句归哪一块：重复文本块不能只看文本，否则会认领到别人的盘面位置，锁错格子。 */
+  function findTarget(text: string) {
+    const candidates = units.map((u: string, i: number) => (u === text && !found.value.includes(i) ? i : -1))
+      .filter((i: number) => i >= 0)
+    if (!candidates.length) return -1
+    const inPath = new Set(path.value)
+    for (const i of candidates) {
+      const p = puzzle.placements.find((x: any) => x.unit === i)
+      if (p && p.path.length === path.value.length && p.path.every((c: number) => inPath.has(c))) return i
+    }
+    return candidates[0]
+  }
+
   /** 提交当前路径：拼出的必须是还没找到的那一句。 */
   function commit() {
     const text = currentString.value
     if (!path.value.length) return { ok: false, reason: 'empty' }
-    const target = units.findIndex((u: string, i: number) => u === text && !found.value.includes(i))
+    const target = findTarget(text)
     if (target < 0) {
       mistakes.value++
       lastWrong.value = text
+      wrongCharAt.value = firstMismatchAt(text, units, (i) => !found.value.includes(i))
       flashWith('mis')
       path.value = []
-      return { ok: false, reason: 'wrong' }
+      return { ok: false, reason: 'wrong', at: wrongCharAt.value }
     }
+    wrongCharAt.value = -1
     found.value = [...found.value, target]
     path.value = []
     flashWith('ok')
@@ -142,13 +171,29 @@ export function useGame(source: any, day: string, pick?: { pieceId: string, part
     order.value = next
   }
 
+  /** 答案唯一性按「渲染出来的文本串」判，不按对象身份判：重复文本块互换不算错。 */
+  function renderedOrder() { return order.value.map((u) => units[u]).join('') }
+  function expectedText() { return units.join('') }
+
+  /** 首个排错的字符位置：-1 表示拼出来的文本串和原句完全一致。 */
+  function firstWrongCharIndex() {
+    const want = expectedText()
+    const got = renderedOrder()
+    for (let i = 0; i < Math.max(want.length, got.length); i++) {
+      if (want[i] !== got[i]) return i
+    }
+    return -1
+  }
+  /** 首个排错的句块位置：给界面标红那一行用。 */
+  function firstWrongOrderIndex() { return order.value.findIndex((u, i) => u !== i) }
+
   /** 核对顺序：这一步不惩罚试错，试错次数只进统计。 */
   function checkOrder() {
     if (phase.value !== 'order') return false
     orderAttempts.value++
-    const right = order.value.length === units.length
-      && order.value.every((u, i) => u === i)
-    if (right) {
+    const charAt = firstWrongCharIndex()
+    wrongAt.value = charAt < 0 ? -1 : firstWrongOrderIndex()
+    if (charAt < 0 && order.value.length === units.length) {
       phase.value = 'done'
       elapsed.value = Date.now()
       return true
@@ -173,9 +218,10 @@ export function useGame(source: any, day: string, pick?: { pieceId: string, part
     seed: built.seed,
     units,
     puzzle,
-    phase, path, found, mistakes, orderAttempts, order, seconds, flash, lastWrong,
+    phase, path, found, mistakes, orderAttempts, order, seconds, flash, lastWrong, wrongCharAt, wrongAt,
     foundSet, lockedCells, pathSet, remaining, currentString,
-    cellOf, canExtend, tap, undo, clearPath, commit, swap, move, checkOrder,
+    cellOf, canExtend, tap, undo, clearPath, findTarget, commit, swap, move, checkOrder,
+    firstWrongCharIndex, firstWrongOrderIndex, renderedOrder, expectedText,
     solutionPaths, selfVerify,
   }
 }

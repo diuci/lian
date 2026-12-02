@@ -57,16 +57,33 @@ function cls(cell: number) {
 }
 
 let dragging = false
+let lastCell = -1
 function down(cell: number, e: PointerEvent) {
   dragging = true
+  lastCell = cell
   e.preventDefault()
   emit('tap', cell)
 }
-function over(cell: number) {
+/**
+ * 触屏的 pointer 会被隐式捕获在起始按钮上，pointerenter 不再向经过的格子派发。
+ * 所以拖动一律按坐标命中：elementFromPoint 找 data-cell，跨格才 emit，避免重复撤销。
+ */
+function move(e: PointerEvent) {
   if (!dragging) return
+  const el = document.elementFromPoint(e.clientX, e.clientY)
+  const tile = el && el.closest('[data-cell]')
+  if (!tile) return
+  const cell = Number(tile.getAttribute('data-cell'))
+  if (!Number.isInteger(cell) || cell === lastCell) return
+  lastCell = cell
   emit('tap', cell)
 }
-function up() { dragging = false }
+function over(cell: number) {
+  if (!dragging || cell === lastCell) return
+  lastCell = cell
+  emit('tap', cell)
+}
+function up() { dragging = false; lastCell = -1 }
 if (typeof window !== 'undefined') {
   window.addEventListener('pointerup', up)
   window.addEventListener('pointercancel', up)
@@ -77,6 +94,7 @@ if (typeof window !== 'undefined') {
   <div
     class="board"
     :data-script="'hans'"
+    @pointermove="move"
     :style="{
       gridTemplateColumns: 'repeat(' + cols + ', ' + tile + 'px)',
       gap: gap + 'px',
