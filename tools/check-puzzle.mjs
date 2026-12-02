@@ -23,12 +23,21 @@ function hanOf(lines) {
   return (Array.isArray(lines) ? lines : [])
     .flatMap((x) => charsOf(x).filter((c) => HAN.test(c))).join('')
 }
-/** 内容仓 id → 这篇真正要连的汉字串。 */
-function sourceTexts() {
-  const data = JSON.parse(readFileSync(SOURCE, 'utf8'))
-  const map = new Map()
-  for (const poem of data.poems) map.set(poem.id, hanOf(textLinesFor(poem).lines))
-  return map
+/** 内容仓 id → 这篇真正要连的汉字串。
+ *  本地有内容仓时直接读原文；CI 只检出本站，退回到随站提交的快照文本。
+ *  快照由 sync-corpus.mjs 从内容仓生成，开发机可用 sync-corpus --check 复核原文。 */
+function sourceTexts(corpus) {
+  try {
+    const data = JSON.parse(readFileSync(SOURCE, 'utf8'))
+    const map = new Map()
+    for (const poem of data.poems) map.set(poem.id, hanOf(textLinesFor(poem).lines))
+    return map
+  } catch {
+    const map = new Map()
+    for (const piece of corpus.pieces)
+      map.set(piece.id, piece.parts.flatMap((p) => p.units).join(''))
+    return map
+  }
 }
 /** 文本串判序：重复文本块互换位置不算错。判分必须走这一条，不是比索引。 */
 export function textOrderOk(units, order) {
@@ -44,9 +53,7 @@ function loadCorpus() {
 export function run(days = 30) {
   const corpus = loadCorpus()
   const problems = []
-  let sources
-  try { sources = sourceTexts() }
-  catch (e) { problems.push('读不到内容仓原文：' + SOURCE + '（' + e.message + '）'); sources = new Map() }
+  const sources = sourceTexts(corpus)
   let boards = 0
   let duplicateBoards = 0
   const colsHist = {}
