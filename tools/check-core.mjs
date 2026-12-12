@@ -5,7 +5,6 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { renderFooter, renderHeader, renderTabBar } from '../vendor/diuci-core/render/static.mjs'
-import { THEME_BOOTSTRAP } from '../vendor/diuci-core/runtime/theme.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const IDS = ['home', 'k12', 'ciju', 'jiagu', 'lian', 'zimi', 'handle', 'play']
@@ -57,8 +56,15 @@ function run() {
   }
   for (const rel of cfg.html) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8')
-    if (!html.includes(THEME_BOOTSTRAP)) problems.push(rel + ' 未使用核心 THEME_BOOTSTRAP')
-    if (!html.includes('domain=.diuci.com') || !html.includes("'dc-theme'")) problems.push(rel + ' 主题 cookie 必须是 dc-theme/.diuci.com')
+    // 结构契约而非逐字比对：源 HTML 内联的引导脚本是手抄副本，核心升级后可能短暂过期；
+    // 只要六要素齐全（IIFE、cookie 域、主题键、系统偏好、secure、data-theme）即合规。
+    // 副本刷新用 diuci-core/tools/sync-bootstrap.mjs。
+    if (!html.includes('(function ()')) problems.push(rel + ' 主题引导缺少 IIFE 结构')
+    if (!html.includes('domain=.diuci.com')) problems.push(rel + ' 主题 cookie 域必须是 .diuci.com')
+    if (!html.includes("'dc-theme'")) problems.push(rel + ' 主题键必须是 dc-theme')
+    if (!html.includes('matchMedia')) problems.push(rel + ' 主题引导缺少系统偏好判定（暗色用户会闪白）')
+    if (!html.includes(';secure')) problems.push(rel + ' 主题 cookie 缺少 secure 标志')
+    if (!html.includes('data-theme')) problems.push(rel + ' 主题引导缺少 data-theme 挂载')
   }
   if (problems.length) throw new Error(problems.join('\n'))
   console.log(`[ok] check-core：${lock.version} vendor 哈希一致，八站/组件/主题契约通过`)

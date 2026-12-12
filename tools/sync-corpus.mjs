@@ -18,7 +18,7 @@ import { DAY_MS, dayKey, pickDaily } from '../src/logic/daily.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '..')
-const CONTENT_ROOT = process.env.CONTENT_ROOT || resolve(ROOT, '../k12-chinese-poetry')
+const CONTENT_ROOT = process.env.CONTENT_ROOT || resolve(ROOT, '../chinese-language-k12')
 const SOURCE = resolve(CONTENT_ROOT, 'data/poems.json')
 const OUT_CORPUS = resolve(ROOT, 'src/data/corpus.json')
 const OUT_LEGACY = resolve(ROOT, 'src/data/corpus-snapshot.json')
@@ -29,7 +29,10 @@ function readSource() {
   catch { throw new Error('读不到内容仓数据：' + SOURCE + '（设 CONTENT_ROOT 指向内容仓）') }
   const data = JSON.parse(raw.toString('utf8'))
   if (!Array.isArray(data.poems)) throw new Error('内容仓数据里没有 poems 数组')
-  return { data, sha256: createHash('sha256').update(raw).digest('hex') }
+  // 哈希前按 LF 规范化：内容仓提交侧是 LF，Windows 本地重跑可能留 CRLF，
+  // 不规范化则 sourceSha256 随机器行尾漂移（与 handle 站快照同一教训）。
+  const lf = Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')
+  return { data, sha256: createHash('sha256').update(lf).digest('hex') }
 }
 
 /**

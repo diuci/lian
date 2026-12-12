@@ -14,7 +14,7 @@ import { checkHistory, textLinesFor } from './sync-corpus.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CORPUS = resolve(HERE, '../src/data/corpus.json')
-const CONTENT_ROOT = process.env.CONTENT_ROOT || resolve(HERE, '../../k12-chinese-poetry')
+const CONTENT_ROOT = process.env.CONTENT_ROOT || resolve(HERE, '../../chinese-language-k12')
 const SOURCE = resolve(CONTENT_ROOT, 'data/poems.json')
 const HAN = /\p{Script=Han}/u
 

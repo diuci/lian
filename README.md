@@ -8,10 +8,10 @@
 
 ## 数据从哪来
 
-内容仓 `diuci/k12-chinese-poetry` 是唯一的真源。本站构建期快照一份：
+内容仓 `diuci/chinese-language-k12` 是唯一的真源。本站构建期快照一份：
 
 ```bash
-CONTENT_ROOT=../k12-chinese-poetry node tools/sync-corpus.mjs   # 生成 src/data/corpus.json
+CONTENT_ROOT=../chinese-language-k12 node tools/sync-corpus.mjs   # 生成 src/data/corpus.json
 node tools/sync-corpus.mjs --check                              # 漂移就失败
 node tools/build-readings.mjs                                   # 离线读音，运行时不查字典
 ```
@@ -55,7 +55,7 @@ CI 那台机器按 UTC 算今天 —— 差一天是允许的，晚两天以上�
 
 ## 分站与内容仓的契约
 
-内容仓 `diuci/k12-chinese-poetry` 是唯一的真源。分站读的是**快照**，不是内容仓本身：
+内容仓 `diuci/chinese-language-k12` 是唯一的真源。分站读的是**快照**，不是内容仓本身：
 
 1. **单向**：内容仓 → 本站快照。本站永不读另一个分站的文件。
 2. **按需取**：本站要什么字段就取什么字段，不要的不进快照。这里要切好的 `units`
