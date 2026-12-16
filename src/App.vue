@@ -114,6 +114,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
     <SiteHeader current-site="lian" />
 
     <main class="main dc-page-in">
+      <h1 class="sr-only">连词成句</h1>
       <nav class="nav view-nav" aria-label="站内视图">
         <button :class="['tab', view === 'daily' ? 'on' : '']" @click="backToDaily">{{ t('nav.daily') }}</button>
         <button :class="['tab', view === 'browse' ? 'on' : '']" @click="view = 'browse'">{{ t('nav.browse') }}</button>
@@ -219,6 +220,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 </template>
 
 <style scoped>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .shell{min-height:100%;display:flex;flex-direction:column}
 /* 顶栏/页脚/圆钮样式单源 core/chrome.css（v3）——这里只留本站特有的视图 tab。 */
 .nav{display:flex;gap:2px}
