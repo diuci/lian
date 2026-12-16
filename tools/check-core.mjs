@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // 本地 vendor 哈希 + 统一核心八站契约。锁文件由 ../diuci-core/tools/sync.mjs 生成。
 import fs from 'node:fs'
 import path from 'node:path'
@@ -29,7 +29,7 @@ export function sitesProblems(sites) {
   const problems = []
   if (JSON.stringify(sites.map(site => site.id)) !== JSON.stringify(IDS)) problems.push('统一核心必须恰好包含按序排列的八站')
   const ciju = sites.find(site => site.id === 'ciju')
-  if (ciju?.label !== '好词好句' || ciju?.shortLabel !== '词句') problems.push('顶栏/底栏词句标签不符合定稿')
+  if (ciju?.label !== '积累馆' || ciju?.shortLabel !== '积累馆') problems.push('顶栏/底栏积累馆标签不符合定稿')
   if (/moon|inkwave|月冕|大作战/i.test(JSON.stringify(sites))) problems.push('统一核心包含已排除站点')
   return problems
 }
@@ -43,7 +43,9 @@ function run() {
   problems.push(...sitesProblems(core.sites))
   for (const render of [renderHeader, renderFooter, renderTabBar]) {
     const html = render({ currentSite: cfg.currentSite })
-    if (!html.includes(core.sites.find(site => site.id === cfg.currentSite).href)) problems.push('核心组件未标记本站链接')
+    if (render === renderTabBar) {
+      if (!html.includes('aria-current="page"')) problems.push('移动底栏未标记当前支柱')
+    } else if (!html.includes(core.sites.find(site => site.id === cfg.currentSite).href)) problems.push('核心组件未标记本站链接')
     if (/月冕|大作战/.test(html)) problems.push('核心组件包含已排除站点')
   }
   const source = cfg.appFiles.map(rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')).join('\n')
@@ -78,7 +80,7 @@ function selftest() {
   if (!lockProblems(lock, { ...files, 'extra.mjs': 'x' }).length) problems.push('多余 vendor 文件没抓到')
   const sites = JSON.parse(fs.readFileSync(new URL('../vendor/diuci-core/config/sites.json', import.meta.url), 'utf8')).sites
   if (sitesProblems(sites).length) problems.push('八站好例被误报')
-  if (!sitesProblems(sites.map(site => site.id === 'ciju' ? { ...site, shortLabel: '好词好句' } : site)).length) problems.push('移动标签错误没抓到')
+  if (!sitesProblems(sites.map(site => site.id === 'ciju' ? { ...site, shortLabel: '词句' } : site)).length) problems.push('移动标签错误没抓到')
   if (!sitesProblems([...sites, { id: 'moon' }]).length) problems.push('月冕回流没抓到')
   if (problems.length) throw new Error(problems.join('\n'))
   console.log('[ok] check-core --selftest：哈希与八站契约坏例全部抓到')
