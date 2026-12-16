@@ -1,7 +1,7 @@
 {
   "contentVersion": "2026.10.03",
-  "sourceSha256": "47bbdb9acd94930e4dc601544fbf6f432c971eb3a270bb1b9018596c8576064a",
-  "count": 2392,
+  "sourceSha256": "369509ff7fe75faebbfc0aa2a5457d2c40cc2b3e0017caf2241d091f192f3af8",
+  "count": 2839,
   "chars": {
     "一": {
       "readings": [
@@ -68,6 +68,12 @@
         "yú"
       ],
       "common": "yǔ"
+    },
+    "丑": {
+      "readings": [
+        "chǒu"
+      ],
+      "common": "chǒu"
     },
     "专": {
       "readings": [
@@ -141,6 +147,13 @@
         "yán"
       ],
       "common": "yán"
+    },
+    "丧": {
+      "readings": [
+        "sāng",
+        "sàng"
+      ],
+      "common": "sāng"
     },
     "个": {
       "readings": [
@@ -456,6 +469,12 @@
       ],
       "common": "rén"
     },
+    "亿": {
+      "readings": [
+        "yì"
+      ],
+      "common": "yì"
+    },
     "仁": {
       "readings": [
         "rén"
@@ -544,6 +563,12 @@
       ],
       "common": "yǐ"
     },
+    "仪": {
+      "readings": [
+        "yí"
+      ],
+      "common": "yí"
+    },
     "仰": {
       "readings": [
         "yǎng",
@@ -577,6 +602,19 @@
         "fǎng"
       ],
       "common": "fǎng"
+    },
+    "伊": {
+      "readings": [
+        "yī"
+      ],
+      "common": "yī"
+    },
+    "伎": {
+      "readings": [
+        "jì",
+        "qí"
+      ],
+      "common": "jì"
     },
     "伏": {
       "readings": [
@@ -634,6 +672,12 @@
         "lún"
       ],
       "common": "lún"
+    },
+    "伫": {
+      "readings": [
+        "zhù"
+      ],
+      "common": "zhù"
     },
     "伯": {
       "readings": [
@@ -748,11 +792,29 @@
       ],
       "common": "yōng"
     },
+    "佩": {
+      "readings": [
+        "pèi"
+      ],
+      "common": "pèi"
+    },
     "佳": {
       "readings": [
         "jiā"
       ],
       "common": "jiā"
+    },
+    "佸": {
+      "readings": [
+        "huó"
+      ],
+      "common": "huó"
+    },
+    "佼": {
+      "readings": [
+        "jiǎo"
+      ],
+      "common": "jiǎo"
     },
     "使": {
       "readings": [
@@ -779,6 +841,12 @@
       ],
       "common": "yī"
     },
+    "侠": {
+      "readings": [
+        "xiá"
+      ],
+      "common": "xiá"
+    },
     "侧": {
       "readings": [
         "cè",
@@ -792,6 +860,12 @@
         "nóng"
       ],
       "common": "nóng"
+    },
+    "侮": {
+      "readings": [
+        "wǔ"
+      ],
+      "common": "wǔ"
     },
     "侯": {
       "readings": [
@@ -824,6 +898,12 @@
         "é"
       ],
       "common": "é"
+    },
+    "俊": {
+      "readings": [
+        "jùn"
+      ],
+      "common": "jùn"
     },
     "俎": {
       "readings": [
@@ -925,11 +1005,42 @@
       ],
       "common": "jiè"
     },
+    "倡": {
+      "readings": [
+        "chàng",
+        "chāng"
+      ],
+      "common": "chàng"
+    },
+    "倦": {
+      "readings": [
+        "juàn"
+      ],
+      "common": "juàn"
+    },
+    "倩": {
+      "readings": [
+        "qiàn"
+      ],
+      "common": "qiàn"
+    },
+    "值": {
+      "readings": [
+        "zhí"
+      ],
+      "common": "zhí"
+    },
     "倾": {
       "readings": [
         "qīng"
       ],
       "common": "qīng"
+    },
+    "偃": {
+      "readings": [
+        "yǎn"
+      ],
+      "common": "yǎn"
     },
     "假": {
       "readings": [
@@ -961,6 +1072,12 @@
         "tíng"
       ],
       "common": "tíng"
+    },
+    "健": {
+      "readings": [
+        "jiàn"
+      ],
+      "common": "jiàn"
     },
     "偶": {
       "readings": [
@@ -1018,6 +1135,12 @@
       ],
       "common": "ào"
     },
+    "像": {
+      "readings": [
+        "xiàng"
+      ],
+      "common": "xiàng"
+    },
     "僚": {
       "readings": [
         "liáo"
@@ -1047,6 +1170,12 @@
         "rú"
       ],
       "common": "rú"
+    },
+    "儵": {
+      "readings": [
+        "shū"
+      ],
+      "common": "shū"
     },
     "儿": {
       "readings": [
@@ -1260,6 +1389,12 @@
       ],
       "common": "gāng"
     },
+    "冉": {
+      "readings": [
+        "rǎn"
+      ],
+      "common": "rǎn"
+    },
     "再": {
       "readings": [
         "zài"
@@ -1342,6 +1477,12 @@
       ],
       "common": "kuàng"
     },
+    "冶": {
+      "readings": [
+        "yě"
+      ],
+      "common": "yě"
+    },
     "冷": {
       "readings": [
         "lěng"
@@ -1366,6 +1507,12 @@
         "qī"
       ],
       "common": "qī"
+    },
+    "准": {
+      "readings": [
+        "zhǔn"
+      ],
+      "common": "zhǔn"
     },
     "凇": {
       "readings": [
@@ -1497,6 +1644,24 @@
       ],
       "common": "qiē"
     },
+    "刈": {
+      "readings": [
+        "yì"
+      ],
+      "common": "yì"
+    },
+    "刍": {
+      "readings": [
+        "chú"
+      ],
+      "common": "chú"
+    },
+    "刎": {
+      "readings": [
+        "wěn"
+      ],
+      "common": "wěn"
+    },
     "刑": {
       "readings": [
         "xíng"
@@ -1545,6 +1710,13 @@
         "biè"
       ],
       "common": "bié"
+    },
+    "刬": {
+      "readings": [
+        "chǎn",
+        "chàn"
+      ],
+      "common": "chǎn"
     },
     "刮": {
       "readings": [
@@ -1603,6 +1775,13 @@
       ],
       "common": "jiàn"
     },
+    "剡": {
+      "readings": [
+        "shàn",
+        "yǎn"
+      ],
+      "common": "yǎn"
+    },
     "剥": {
       "readings": [
         "bāo",
@@ -1633,6 +1812,12 @@
         "gē"
       ],
       "common": "gē"
+    },
+    "剽": {
+      "readings": [
+        "piāo"
+      ],
+      "common": "piāo"
     },
     "劈": {
       "readings": [
@@ -1734,6 +1919,12 @@
       ],
       "common": "yǒng"
     },
+    "勉": {
+      "readings": [
+        "miǎn"
+      ],
+      "common": "miǎn"
+    },
     "勒": {
       "readings": [
         "lè",
@@ -1764,6 +1955,12 @@
         "bāo"
       ],
       "common": "bāo"
+    },
+    "匆": {
+      "readings": [
+        "cōng"
+      ],
+      "common": "cōng"
     },
     "匈": {
       "readings": [
@@ -1914,6 +2111,12 @@
       ],
       "common": "wò"
     },
+    "卫": {
+      "readings": [
+        "wèi"
+      ],
+      "common": "wèi"
+    },
     "印": {
       "readings": [
         "yìn"
@@ -2012,6 +2215,12 @@
         "xià"
       ],
       "common": "shà"
+    },
+    "厨": {
+      "readings": [
+        "chú"
+      ],
+      "common": "chú"
     },
     "去": {
       "readings": [
@@ -2375,11 +2584,25 @@
       ],
       "common": "nà"
     },
+    "员": {
+      "readings": [
+        "yuán",
+        "yún",
+        "yùn"
+      ],
+      "common": "yuán"
+    },
     "呜": {
       "readings": [
         "wū"
       ],
       "common": "wū"
+    },
+    "呦": {
+      "readings": [
+        "yōu"
+      ],
+      "common": "yōu"
     },
     "周": {
       "readings": [
@@ -2497,6 +2720,18 @@
       ],
       "common": "huá"
     },
+    "哥": {
+      "readings": [
+        "gē"
+      ],
+      "common": "gē"
+    },
+    "哭": {
+      "readings": [
+        "kū"
+      ],
+      "common": "kū"
+    },
     "哺": {
       "readings": [
         "bǔ"
@@ -2557,6 +2792,12 @@
       ],
       "common": "shāng"
     },
+    "啭": {
+      "readings": [
+        "zhuàn"
+      ],
+      "common": "zhuàn"
+    },
     "啮": {
       "readings": [
         "niè"
@@ -2575,6 +2816,12 @@
       ],
       "common": "tí"
     },
+    "啾": {
+      "readings": [
+        "jiū"
+      ],
+      "common": "jiū"
+    },
     "善": {
       "readings": [
         "shàn"
@@ -2586,6 +2833,12 @@
         "lǎ"
       ],
       "common": "lǎ"
+    },
+    "喈": {
+      "readings": [
+        "jiē"
+      ],
+      "common": "jiē"
     },
     "喑": {
       "readings": [
@@ -2617,6 +2870,12 @@
       ],
       "common": "yù"
     },
+    "嗅": {
+      "readings": [
+        "xiù"
+      ],
+      "common": "xiù"
+    },
     "嗜": {
       "readings": [
         "shì"
@@ -2628,6 +2887,12 @@
         "jiē"
       ],
       "common": "jiē"
+    },
+    "嗣": {
+      "readings": [
+        "sì"
+      ],
+      "common": "sì"
     },
     "嘉": {
       "readings": [
@@ -2646,6 +2911,12 @@
         "xī"
       ],
       "common": "xī"
+    },
+    "噎": {
+      "readings": [
+        "yē"
+      ],
+      "common": "yē"
     },
     "器": {
       "readings": [
@@ -2714,6 +2985,12 @@
       ],
       "common": "wéi"
     },
+    "囷": {
+      "readings": [
+        "qūn"
+      ],
+      "common": "qūn"
+    },
     "固": {
       "readings": [
         "gù"
@@ -2726,6 +3003,12 @@
       ],
       "common": "guó"
     },
+    "图": {
+      "readings": [
+        "tú"
+      ],
+      "common": "tú"
+    },
     "圃": {
       "readings": [
         "pǔ"
@@ -2737,6 +3020,14 @@
         "yuán"
       ],
       "common": "yuán"
+    },
+    "圈": {
+      "readings": [
+        "juàn",
+        "juān",
+        "quān"
+      ],
+      "common": "quān"
     },
     "圜": {
       "readings": [
@@ -2783,6 +3074,12 @@
       ],
       "common": "jūn"
     },
+    "坎": {
+      "readings": [
+        "kǎn"
+      ],
+      "common": "kǎn"
+    },
     "坏": {
       "readings": [
         "huài"
@@ -2812,6 +3109,12 @@
         "tán"
       ],
       "common": "tán"
+    },
+    "坞": {
+      "readings": [
+        "wù"
+      ],
+      "common": "wù"
     },
     "坟": {
       "readings": [
@@ -2855,6 +3158,12 @@
       ],
       "common": "lǒng"
     },
+    "垅": {
+      "readings": [
+        "lǒng"
+      ],
+      "common": "lǒng"
+    },
     "垒": {
       "readings": [
         "lěi"
@@ -2879,11 +3188,24 @@
       ],
       "common": "kěn"
     },
+    "埋": {
+      "readings": [
+        "mái",
+        "mán"
+      ],
+      "common": "mái"
+    },
     "城": {
       "readings": [
         "chéng"
       ],
       "common": "chéng"
+    },
+    "埘": {
+      "readings": [
+        "shí"
+      ],
+      "common": "shí"
     },
     "域": {
       "readings": [
@@ -2896,6 +3218,12 @@
         "péi"
       ],
       "common": "péi"
+    },
+    "基": {
+      "readings": [
+        "jī"
+      ],
+      "common": "jī"
     },
     "堂": {
       "readings": [
@@ -2946,6 +3274,13 @@
         "sè"
       ],
       "common": "sāi"
+    },
+    "填": {
+      "readings": [
+        "tián",
+        "zhèn"
+      ],
+      "common": "tián"
     },
     "境": {
       "readings": [
@@ -3037,6 +3372,12 @@
       ],
       "common": "hú"
     },
+    "壹": {
+      "readings": [
+        "yī"
+      ],
+      "common": "yī"
+    },
     "处": {
       "readings": [
         "chǔ",
@@ -3119,6 +3460,18 @@
       ],
       "common": "fū"
     },
+    "夭": {
+      "readings": [
+        "yāo"
+      ],
+      "common": "yāo"
+    },
+    "央": {
+      "readings": [
+        "yāng"
+      ],
+      "common": "yāng"
+    },
     "失": {
       "readings": [
         "shī"
@@ -3177,6 +3530,12 @@
         "fèng"
       ],
       "common": "fèng"
+    },
+    "奋": {
+      "readings": [
+        "fèn"
+      ],
+      "common": "fèn"
     },
     "奏": {
       "readings": [
@@ -3271,6 +3630,12 @@
       ],
       "common": "miào"
     },
+    "妨": {
+      "readings": [
+        "fáng"
+      ],
+      "common": "fáng"
+    },
     "妻": {
       "readings": [
         "qī",
@@ -3321,6 +3686,19 @@
       ],
       "common": "shū"
     },
+    "姮": {
+      "readings": [
+        "héng"
+      ],
+      "common": "héng"
+    },
+    "姱": {
+      "readings": [
+        "hù",
+        "kuā"
+      ],
+      "common": "kuā"
+    },
     "姹": {
       "readings": [
         "chà"
@@ -3351,6 +3729,18 @@
       ],
       "common": "luán"
     },
+    "娑": {
+      "readings": [
+        "suō"
+      ],
+      "common": "suō"
+    },
+    "娘": {
+      "readings": [
+        "niáng"
+      ],
+      "common": "niáng"
+    },
     "娟": {
       "readings": [
         "juān"
@@ -3362,6 +3752,12 @@
         "é"
       ],
       "common": "é"
+    },
+    "娱": {
+      "readings": [
+        "yú"
+      ],
+      "common": "yú"
     },
     "娲": {
       "readings": [
@@ -3375,6 +3771,12 @@
       ],
       "common": "xián"
     },
+    "婆": {
+      "readings": [
+        "pó"
+      ],
+      "common": "pó"
+    },
     "婴": {
       "readings": [
         "yīng"
@@ -3386,6 +3788,12 @@
         "chán"
       ],
       "common": "chán"
+    },
+    "婿": {
+      "readings": [
+        "xù"
+      ],
+      "common": "xù"
     },
     "媒": {
       "readings": [
@@ -3478,6 +3886,12 @@
       ],
       "common": "xiào"
     },
+    "孟": {
+      "readings": [
+        "mèng"
+      ],
+      "common": "mèng"
+    },
     "季": {
       "readings": [
         "jì"
@@ -3545,6 +3959,12 @@
         "sòng"
       ],
       "common": "sòng"
+    },
+    "完": {
+      "readings": [
+        "wán"
+      ],
+      "common": "wán"
     },
     "宗": {
       "readings": [
@@ -3713,6 +4133,12 @@
       ],
       "common": "mì"
     },
+    "寇": {
+      "readings": [
+        "kòu"
+      ],
+      "common": "kòu"
+    },
     "富": {
       "readings": [
         "fù"
@@ -3760,6 +4186,12 @@
         "guǎ"
       ],
       "common": "guǎ"
+    },
+    "寤": {
+      "readings": [
+        "wù"
+      ],
+      "common": "wù"
     },
     "寥": {
       "readings": [
@@ -4031,6 +4463,12 @@
       ],
       "common": "cén"
     },
+    "岖": {
+      "readings": [
+        "qū"
+      ],
+      "common": "qū"
+    },
     "岛": {
       "readings": [
         "dǎo"
@@ -4042,6 +4480,12 @@
         "yán"
       ],
       "common": "yán"
+    },
+    "岫": {
+      "readings": [
+        "xiù"
+      ],
+      "common": "xiù"
     },
     "岭": {
       "readings": [
@@ -4099,6 +4543,12 @@
       ],
       "common": "é"
     },
+    "峭": {
+      "readings": [
+        "qiào"
+      ],
+      "common": "qiào"
+    },
     "峰": {
       "readings": [
         "fēng"
@@ -4135,6 +4585,12 @@
       ],
       "common": "róng"
     },
+    "嵚": {
+      "readings": [
+        "qīn"
+      ],
+      "common": "qīn"
+    },
     "嵬": {
       "readings": [
         "wéi"
@@ -4146,6 +4602,12 @@
         "zhàng"
       ],
       "common": "zhàng"
+    },
+    "嶷": {
+      "readings": [
+        "yí"
+      ],
+      "common": "yí"
     },
     "巅": {
       "readings": [
@@ -4182,6 +4644,12 @@
         "zhōu"
       ],
       "common": "zhōu"
+    },
+    "巢": {
+      "readings": [
+        "cháo"
+      ],
+      "common": "cháo"
     },
     "左": {
       "readings": [
@@ -4339,6 +4807,36 @@
       ],
       "common": "mào"
     },
+    "幄": {
+      "readings": [
+        "wò"
+      ],
+      "common": "wò"
+    },
+    "幅": {
+      "readings": [
+        "fú"
+      ],
+      "common": "fú"
+    },
+    "幌": {
+      "readings": [
+        "huǎng"
+      ],
+      "common": "huǎng"
+    },
+    "幕": {
+      "readings": [
+        "mù"
+      ],
+      "common": "mù"
+    },
+    "幡": {
+      "readings": [
+        "fān"
+      ],
+      "common": "fān"
+    },
     "干": {
       "readings": [
         "gān",
@@ -4419,6 +4917,12 @@
         "lú"
       ],
       "common": "lú"
+    },
+    "庑": {
+      "readings": [
+        "wǔ"
+      ],
+      "common": "wǔ"
     },
     "库": {
       "readings": [
@@ -4507,6 +5011,18 @@
       ],
       "common": "lián"
     },
+    "廓": {
+      "readings": [
+        "kuò"
+      ],
+      "common": "kuò"
+    },
+    "廛": {
+      "readings": [
+        "chán"
+      ],
+      "common": "chán"
+    },
     "延": {
       "readings": [
         "yán"
@@ -4518,6 +5034,12 @@
         "tíng"
       ],
       "common": "tíng"
+    },
+    "建": {
+      "readings": [
+        "jiàn"
+      ],
+      "common": "jiàn"
     },
     "廿": {
       "readings": [
@@ -4850,6 +5372,12 @@
       ],
       "common": "xún"
     },
+    "徭": {
+      "readings": [
+        "yáo"
+      ],
+      "common": "yáo"
+    },
     "微": {
       "readings": [
         "wēi"
@@ -4977,6 +5505,13 @@
       ],
       "common": "chuàng"
     },
+    "怍": {
+      "readings": [
+        "zuò",
+        "zhà"
+      ],
+      "common": "zuò"
+    },
     "怎": {
       "readings": [
         "zěn"
@@ -5050,6 +5585,18 @@
       ],
       "common": "fú"
     },
+    "怯": {
+      "readings": [
+        "qiè"
+      ],
+      "common": "qiè"
+    },
+    "怳": {
+      "readings": [
+        "huǎng"
+      ],
+      "common": "huǎng"
+    },
     "总": {
       "readings": [
         "zǒng"
@@ -5062,6 +5609,13 @@
       ],
       "common": "yì"
     },
+    "恁": {
+      "readings": [
+        "nèn",
+        "nín"
+      ],
+      "common": "nèn"
+    },
     "恃": {
       "readings": [
         "shì"
@@ -5073,6 +5627,13 @@
         "liàn"
       ],
       "common": "liàn"
+    },
+    "恌": {
+      "readings": [
+        "tiāo",
+        "yáo"
+      ],
+      "common": "tiāo"
     },
     "恐": {
       "readings": [
@@ -5137,6 +5698,12 @@
       ],
       "common": "cè"
     },
+    "恼": {
+      "readings": [
+        "nǎo"
+      ],
+      "common": "nǎo"
+    },
     "悄": {
       "readings": [
         "qiǎo",
@@ -5179,6 +5746,12 @@
         "xuán"
       ],
       "common": "xuán"
+    },
+    "悰": {
+      "readings": [
+        "cóng"
+      ],
+      "common": "cóng"
     },
     "悲": {
       "readings": [
@@ -5264,11 +5837,23 @@
       ],
       "common": "chéng"
     },
+    "惬": {
+      "readings": [
+        "qiè"
+      ],
+      "common": "qiè"
+    },
     "惭": {
       "readings": [
         "cán"
       ],
       "common": "cán"
+    },
+    "惯": {
+      "readings": [
+        "guàn"
+      ],
+      "common": "guàn"
     },
     "想": {
       "readings": [
@@ -5282,6 +5867,12 @@
       ],
       "common": "huáng"
     },
+    "惹": {
+      "readings": [
+        "rě"
+      ],
+      "common": "rě"
+    },
     "愁": {
       "readings": [
         "chóu"
@@ -5293,6 +5884,13 @@
         "qiān"
       ],
       "common": "qiān"
+    },
+    "愉": {
+      "readings": [
+        "tōu",
+        "yú"
+      ],
+      "common": "yú"
     },
     "意": {
       "readings": [
@@ -5324,17 +5922,44 @@
       ],
       "common": "fèn"
     },
+    "愧": {
+      "readings": [
+        "kuì"
+      ],
+      "common": "kuì"
+    },
+    "愬": {
+      "readings": [
+        "sù",
+        "shuò"
+      ],
+      "common": "sù"
+    },
     "愿": {
       "readings": [
         "yuàn"
       ],
       "common": "yuàn"
     },
+    "慅": {
+      "readings": [
+        "cǎo",
+        "sāo"
+      ],
+      "common": "cǎo"
+    },
     "慈": {
       "readings": [
         "cí"
       ],
       "common": "cí"
+    },
+    "慊": {
+      "readings": [
+        "qiàn",
+        "qiè"
+      ],
+      "common": "qiàn"
     },
     "慎": {
       "readings": [
@@ -5354,11 +5979,23 @@
       ],
       "common": "màn"
     },
+    "慵": {
+      "readings": [
+        "yōng"
+      ],
+      "common": "yōng"
+    },
     "憔": {
       "readings": [
         "qiáo"
       ],
       "common": "qiáo"
+    },
+    "憺": {
+      "readings": [
+        "dàn"
+      ],
+      "common": "dàn"
     },
     "憾": {
       "readings": [
@@ -5377,6 +6014,13 @@
         "lǎn"
       ],
       "common": "lǎn"
+    },
+    "懰": {
+      "readings": [
+        "liú",
+        "liǔ"
+      ],
+      "common": "liú"
     },
     "戈": {
       "readings": [
@@ -5432,6 +6076,12 @@
         "jiè"
       ],
       "common": "jiè"
+    },
+    "戕": {
+      "readings": [
+        "qiāng"
+      ],
+      "common": "qiāng"
     },
     "或": {
       "readings": [
@@ -5612,6 +6262,12 @@
       ],
       "common": "dǒu"
     },
+    "抗": {
+      "readings": [
+        "kàng"
+      ],
+      "common": "kàng"
+    },
     "折": {
       "readings": [
         "shé",
@@ -5632,6 +6288,12 @@
       ],
       "common": "pāo"
     },
+    "抟": {
+      "readings": [
+        "tuán"
+      ],
+      "common": "tuán"
+    },
     "抢": {
       "readings": [
         "chēng",
@@ -5651,6 +6313,12 @@
         "bào"
       ],
       "common": "bào"
+    },
+    "披": {
+      "readings": [
+        "pī"
+      ],
+      "common": "pī"
     },
     "抬": {
       "readings": [
@@ -5730,6 +6398,14 @@
       ],
       "common": "zhuō"
     },
+    "拚": {
+      "readings": [
+        "fān",
+        "pàn",
+        "pīn"
+      ],
+      "common": "pàn"
+    },
     "招": {
       "readings": [
         "zhāo"
@@ -5792,6 +6468,13 @@
       ],
       "common": "shì"
     },
+    "拾": {
+      "readings": [
+        "shí",
+        "shè"
+      ],
+      "common": "shí"
+    },
     "持": {
       "readings": [
         "chí"
@@ -5822,6 +6505,13 @@
         "tiǎo"
       ],
       "common": "tiāo"
+    },
+    "挟": {
+      "readings": [
+        "jiā",
+        "xié"
+      ],
+      "common": "xié"
     },
     "挠": {
       "readings": [
@@ -5860,6 +6550,19 @@
       ],
       "common": "luō"
     },
+    "捎": {
+      "readings": [
+        "shāo",
+        "shào"
+      ],
+      "common": "shāo"
+    },
+    "捐": {
+      "readings": [
+        "juān"
+      ],
+      "common": "juān"
+    },
     "捕": {
       "readings": [
         "bǔ"
@@ -5883,6 +6586,12 @@
         "dǎo"
       ],
       "common": "dǎo"
+    },
+    "捧": {
+      "readings": [
+        "pěng"
+      ],
+      "common": "pěng"
     },
     "据": {
       "readings": [
@@ -5922,17 +6631,35 @@
       ],
       "common": "lüè"
     },
+    "探": {
+      "readings": [
+        "tàn"
+      ],
+      "common": "tàn"
+    },
     "接": {
       "readings": [
         "jiē"
       ],
       "common": "jiē"
     },
+    "控": {
+      "readings": [
+        "kòng"
+      ],
+      "common": "kòng"
+    },
     "推": {
       "readings": [
         "tuī"
       ],
       "common": "tuī"
+    },
+    "掩": {
+      "readings": [
+        "yǎn"
+      ],
+      "common": "yǎn"
     },
     "提": {
       "readings": [
@@ -5979,6 +6706,12 @@
       ],
       "common": "sāo"
     },
+    "搴": {
+      "readings": [
+        "qiān"
+      ],
+      "common": "qiān"
+    },
     "携": {
       "readings": [
         "xié"
@@ -6017,6 +6750,13 @@
       ],
       "common": "mó"
     },
+    "摽": {
+      "readings": [
+        "biào",
+        "biāo"
+      ],
+      "common": "biào"
+    },
     "撑": {
       "readings": [
         "chēng"
@@ -6029,6 +6769,12 @@
         "sǎ"
       ],
       "common": "sā"
+    },
+    "播": {
+      "readings": [
+        "bō"
+      ],
+      "common": "bō"
     },
     "撷": {
       "readings": [
@@ -6053,6 +6799,13 @@
         "qíng"
       ],
       "common": "qíng"
+    },
+    "擗": {
+      "readings": [
+        "bò",
+        "pǐ"
+      ],
+      "common": "pǐ"
     },
     "擞": {
       "readings": [
@@ -6115,6 +6868,12 @@
       ],
       "common": "gù"
     },
+    "效": {
+      "readings": [
+        "xiào"
+      ],
+      "common": "xiào"
+    },
     "敌": {
       "readings": [
         "dí"
@@ -6139,12 +6898,24 @@
       ],
       "common": "chì"
     },
+    "敖": {
+      "readings": [
+        "áo"
+      ],
+      "common": "áo"
+    },
     "教": {
       "readings": [
         "jiào",
         "jiāo"
       ],
       "common": "jiào"
+    },
+    "敛": {
+      "readings": [
+        "liǎn"
+      ],
+      "common": "liǎn"
     },
     "敝": {
       "readings": [
@@ -6203,6 +6974,12 @@
       ],
       "common": "wén"
     },
+    "斋": {
+      "readings": [
+        "zhāi"
+      ],
+      "common": "zhāi"
+    },
     "斗": {
       "readings": [
         "dǒu",
@@ -6239,6 +7016,12 @@
         "zhǎn"
       ],
       "common": "zhǎn"
+    },
+    "斫": {
+      "readings": [
+        "zhuó"
+      ],
+      "common": "zhuó"
     },
     "断": {
       "readings": [
@@ -6296,12 +7079,24 @@
       ],
       "common": "lǚ"
     },
+    "旆": {
+      "readings": [
+        "pèi"
+      ],
+      "common": "pèi"
+    },
     "旋": {
       "readings": [
         "xuán",
         "xuàn"
       ],
       "common": "xuán"
+    },
+    "旌": {
+      "readings": [
+        "jīng"
+      ],
+      "common": "jīng"
     },
     "旗": {
       "readings": [
@@ -6423,11 +7218,23 @@
       ],
       "common": "chūn"
     },
+    "昧": {
+      "readings": [
+        "mèi"
+      ],
+      "common": "mèi"
+    },
     "昨": {
       "readings": [
         "zuó"
       ],
       "common": "zuó"
+    },
+    "昭": {
+      "readings": [
+        "zhāo"
+      ],
+      "common": "zhāo"
     },
     "是": {
       "readings": [
@@ -6521,11 +7328,23 @@
       ],
       "common": "qíng"
     },
+    "晶": {
+      "readings": [
+        "jīng"
+      ],
+      "common": "jīng"
+    },
     "智": {
       "readings": [
         "zhì"
       ],
       "common": "zhì"
+    },
+    "暂": {
+      "readings": [
+        "zàn"
+      ],
+      "common": "zàn"
     },
     "暇": {
       "readings": [
@@ -6626,6 +7445,12 @@
       ],
       "common": "gēng"
     },
+    "曷": {
+      "readings": [
+        "hé"
+      ],
+      "common": "hé"
+    },
     "曹": {
       "readings": [
         "cáo"
@@ -6638,6 +7463,12 @@
         "zēng"
       ],
       "common": "zēng"
+    },
+    "替": {
+      "readings": [
+        "tì"
+      ],
+      "common": "tì"
     },
     "最": {
       "readings": [
@@ -6885,6 +7716,12 @@
       ],
       "common": "jié"
     },
+    "杳": {
+      "readings": [
+        "yǎo"
+      ],
+      "common": "yǎo"
+    },
     "杷": {
       "readings": [
         "pá"
@@ -6920,6 +7757,12 @@
         "pí"
       ],
       "common": "pí"
+    },
+    "析": {
+      "readings": [
+        "xī"
+      ],
+      "common": "xī"
     },
     "枕": {
       "readings": [
@@ -6969,6 +7812,13 @@
         "zhǐ"
       ],
       "common": "zhǐ"
+    },
+    "枹": {
+      "readings": [
+        "bāo",
+        "fú"
+      ],
+      "common": "bāo"
     },
     "柏": {
       "readings": [
@@ -7032,6 +7882,15 @@
       ],
       "common": "chái"
     },
+    "栅": {
+      "readings": [
+        "cè",
+        "shān",
+        "shi",
+        "zhà"
+      ],
+      "common": "zhà"
+    },
     "标": {
       "readings": [
         "biāo"
@@ -7043,6 +7902,18 @@
         "zhàn"
       ],
       "common": "zhàn"
+    },
+    "栊": {
+      "readings": [
+        "lóng"
+      ],
+      "common": "lóng"
+    },
+    "栋": {
+      "readings": [
+        "dòng"
+      ],
+      "common": "dòng"
     },
     "栏": {
       "readings": [
@@ -7094,6 +7965,12 @@
       ],
       "common": "zāi"
     },
+    "桀": {
+      "readings": [
+        "jié"
+      ],
+      "common": "jié"
+    },
     "桂": {
       "readings": [
         "guì"
@@ -7142,6 +8019,19 @@
       ],
       "common": "méi"
     },
+    "梗": {
+      "readings": [
+        "gěng"
+      ],
+      "common": "gěng"
+    },
+    "梢": {
+      "readings": [
+        "shāo",
+        "sào"
+      ],
+      "common": "shāo"
+    },
     "梦": {
       "readings": [
         "mèng"
@@ -7184,6 +8074,14 @@
       ],
       "common": "jí"
     },
+    "棣": {
+      "readings": [
+        "dì",
+        "dài",
+        "tì"
+      ],
+      "common": "dì"
+    },
     "森": {
       "readings": [
         "sēn"
@@ -7210,6 +8108,12 @@
       ],
       "common": "zhuī"
     },
+    "椒": {
+      "readings": [
+        "jiāo"
+      ],
+      "common": "jiāo"
+    },
     "椟": {
       "readings": [
         "dú"
@@ -7227,6 +8131,19 @@
         "chǔ"
       ],
       "common": "chǔ"
+    },
+    "楛": {
+      "readings": [
+        "hù",
+        "kǔ"
+      ],
+      "common": "kǔ"
+    },
+    "楣": {
+      "readings": [
+        "méi"
+      ],
+      "common": "méi"
     },
     "楫": {
       "readings": [
@@ -7258,6 +8175,13 @@
       ],
       "common": "xiè"
     },
+    "槛": {
+      "readings": [
+        "jiàn",
+        "kǎn"
+      ],
+      "common": "jiàn"
+    },
     "槲": {
       "readings": [
         "hú"
@@ -7269,6 +8193,12 @@
         "cáo"
       ],
       "common": "cáo"
+    },
+    "槿": {
+      "readings": [
+        "jǐn"
+      ],
+      "common": "jǐn"
     },
     "樊": {
       "readings": [
@@ -7302,6 +8232,12 @@
       ],
       "common": "qiáng"
     },
+    "樱": {
+      "readings": [
+        "yīng"
+      ],
+      "common": "yīng"
+    },
     "樽": {
       "readings": [
         "zūn"
@@ -7313,6 +8249,12 @@
         "yuè"
       ],
       "common": "yuè"
+    },
+    "橑": {
+      "readings": [
+        "liáo"
+      ],
+      "common": "liáo"
     },
     "橘": {
       "readings": [
@@ -7332,11 +8274,29 @@
       ],
       "common": "lǔ"
     },
+    "檀": {
+      "readings": [
+        "tán"
+      ],
+      "common": "tán"
+    },
+    "檄": {
+      "readings": [
+        "xí"
+      ],
+      "common": "xí"
+    },
     "檐": {
       "readings": [
         "yán"
       ],
       "common": "yán"
+    },
+    "櫋": {
+      "readings": [
+        "mián"
+      ],
+      "common": "mián"
     },
     "次": {
       "readings": [
@@ -7367,6 +8327,12 @@
         "yù"
       ],
       "common": "yù"
+    },
+    "欺": {
+      "readings": [
+        "qī"
+      ],
+      "common": "qī"
     },
     "歇": {
       "readings": [
@@ -7447,6 +8413,12 @@
       ],
       "common": "cán"
     },
+    "殪": {
+      "readings": [
+        "yì"
+      ],
+      "common": "yì"
+    },
     "段": {
       "readings": [
         "duàn"
@@ -7472,6 +8444,12 @@
         "huǐ"
       ],
       "common": "huǐ"
+    },
+    "毂": {
+      "readings": [
+        "gǔ"
+      ],
+      "common": "gǔ"
     },
     "毅": {
       "readings": [
@@ -7571,6 +8549,12 @@
       ],
       "common": "tīng"
     },
+    "汁": {
+      "readings": [
+        "zhī"
+      ],
+      "common": "zhī"
+    },
     "求": {
       "readings": [
         "qiú"
@@ -7658,6 +8642,12 @@
       ],
       "common": "wò"
     },
+    "沅": {
+      "readings": [
+        "yuán"
+      ],
+      "common": "yuán"
+    },
     "沆": {
       "readings": [
         "hàng"
@@ -7669,6 +8659,12 @@
         "chén"
       ],
       "common": "chén"
+    },
+    "沐": {
+      "readings": [
+        "mù"
+      ],
+      "common": "mù"
     },
     "沙": {
       "readings": [
@@ -7682,6 +8678,12 @@
         "pèi"
       ],
       "common": "pèi"
+    },
+    "沟": {
+      "readings": [
+        "gōu"
+      ],
+      "common": "gōu"
     },
     "没": {
       "readings": [
@@ -7812,6 +8814,12 @@
       ],
       "common": "tài"
     },
+    "泳": {
+      "readings": [
+        "yǒng"
+      ],
+      "common": "yǒng"
+    },
     "泻": {
       "readings": [
         "xiè"
@@ -7843,6 +8851,13 @@
       ],
       "common": "liè"
     },
+    "洒": {
+      "readings": [
+        "sǎ",
+        "xǐ"
+      ],
+      "common": "sǎ"
+    },
     "洗": {
       "readings": [
         "xǐ",
@@ -7873,6 +8888,12 @@
         "hóng"
       ],
       "common": "hóng"
+    },
+    "洮": {
+      "readings": [
+        "táo"
+      ],
+      "common": "táo"
     },
     "洲": {
       "readings": [
@@ -7916,6 +8937,12 @@
         "qiǎn"
       ],
       "common": "qiǎn"
+    },
+    "浇": {
+      "readings": [
+        "jiāo"
+      ],
+      "common": "jiāo"
     },
     "浊": {
       "readings": [
@@ -8046,6 +9073,12 @@
       ],
       "common": "tì"
     },
+    "涘": {
+      "readings": [
+        "sì"
+      ],
+      "common": "sì"
+    },
     "涛": {
       "readings": [
         "tāo"
@@ -8088,6 +9121,12 @@
         "hán"
       ],
       "common": "hán"
+    },
+    "淀": {
+      "readings": [
+        "diàn"
+      ],
+      "common": "diàn"
     },
     "淇": {
       "readings": [
@@ -8143,6 +9182,12 @@
         "hún"
       ],
       "common": "hùn"
+    },
+    "淹": {
+      "readings": [
+        "yān"
+      ],
+      "common": "yān"
     },
     "添": {
       "readings": [
@@ -8254,6 +9299,18 @@
       ],
       "common": "xiāng"
     },
+    "湛": {
+      "readings": [
+        "zhàn"
+      ],
+      "common": "zhàn"
+    },
+    "湲": {
+      "readings": [
+        "yuán"
+      ],
+      "common": "yuán"
+    },
     "湿": {
       "readings": [
         "shī"
@@ -8278,6 +9335,13 @@
         "yuán"
       ],
       "common": "yuán"
+    },
+    "溜": {
+      "readings": [
+        "liū",
+        "liù"
+      ],
+      "common": "liū"
     },
     "溢": {
       "readings": [
@@ -8322,11 +9386,23 @@
       ],
       "common": "huá"
     },
+    "滕": {
+      "readings": [
+        "téng"
+      ],
+      "common": "téng"
+    },
     "滚": {
       "readings": [
         "gǔn"
       ],
       "common": "gǔn"
+    },
+    "滞": {
+      "readings": [
+        "zhì"
+      ],
+      "common": "zhì"
     },
     "滟": {
       "readings": [
@@ -8358,6 +9434,12 @@
       ],
       "common": "dī"
     },
+    "漉": {
+      "readings": [
+        "lù"
+      ],
+      "common": "lù"
+    },
     "漏": {
       "readings": [
         "lòu"
@@ -8369,6 +9451,12 @@
         "yǎn"
       ],
       "common": "yǎn"
+    },
+    "漘": {
+      "readings": [
+        "chún"
+      ],
+      "common": "chún"
     },
     "漠": {
       "readings": [
@@ -8387,6 +9475,12 @@
         "màn"
       ],
       "common": "màn"
+    },
+    "潇": {
+      "readings": [
+        "xiāo"
+      ],
+      "common": "xiāo"
     },
     "潋": {
       "readings": [
@@ -8445,6 +9539,30 @@
       ],
       "common": "chè"
     },
+    "澜": {
+      "readings": [
+        "lán"
+      ],
+      "common": "lán"
+    },
+    "澣": {
+      "readings": [
+        "huàn"
+      ],
+      "common": "huàn"
+    },
+    "澧": {
+      "readings": [
+        "lǐ"
+      ],
+      "common": "lǐ"
+    },
+    "澨": {
+      "readings": [
+        "shì"
+      ],
+      "common": "shì"
+    },
     "澹": {
       "readings": [
         "dàn",
@@ -8470,6 +9588,13 @@
       ],
       "common": "háo"
     },
+    "濬": {
+      "readings": [
+        "jùn",
+        "xùn"
+      ],
+      "common": "jùn"
+    },
     "濯": {
       "readings": [
         "zhuó",
@@ -8489,6 +9614,12 @@
         "yíng"
       ],
       "common": "yíng"
+    },
+    "灞": {
+      "readings": [
+        "bà"
+      ],
+      "common": "bà"
     },
     "火": {
       "readings": [
@@ -8520,6 +9651,12 @@
       ],
       "common": "líng"
     },
+    "灼": {
+      "readings": [
+        "zhuó"
+      ],
+      "common": "zhuó"
+    },
     "灿": {
       "readings": [
         "càn"
@@ -8537,6 +9674,12 @@
         "lú"
       ],
       "common": "lú"
+    },
+    "炊": {
+      "readings": [
+        "chuī"
+      ],
+      "common": "chuī"
     },
     "炙": {
       "readings": [
@@ -8646,17 +9789,41 @@
       ],
       "common": "kūn"
     },
+    "焦": {
+      "readings": [
+        "jiāo"
+      ],
+      "common": "jiāo"
+    },
     "然": {
       "readings": [
         "rán"
       ],
       "common": "rán"
     },
+    "煎": {
+      "readings": [
+        "jiān"
+      ],
+      "common": "jiān"
+    },
     "照": {
       "readings": [
         "zhào"
       ],
       "common": "zhào"
+    },
+    "煮": {
+      "readings": [
+        "zhǔ"
+      ],
+      "common": "zhǔ"
+    },
+    "熊": {
+      "readings": [
+        "xióng"
+      ],
+      "common": "xióng"
     },
     "熏": {
       "readings": [
@@ -8670,6 +9837,12 @@
         "shú"
       ],
       "common": "shú"
+    },
+    "燃": {
+      "readings": [
+        "rán"
+      ],
+      "common": "rán"
     },
     "燎": {
       "readings": [
@@ -8696,6 +9869,12 @@
         "bào"
       ],
       "common": "bào"
+    },
+    "爰": {
+      "readings": [
+        "yuán"
+      ],
+      "common": "yuán"
     },
     "爱": {
       "readings": [
@@ -8771,6 +9950,18 @@
       ],
       "common": "qiān"
     },
+    "特": {
+      "readings": [
+        "tè"
+      ],
+      "common": "tè"
+    },
+    "犀": {
+      "readings": [
+        "xī"
+      ],
+      "common": "xī"
+    },
     "犊": {
       "readings": [
         "dú"
@@ -8813,11 +10004,29 @@
       ],
       "common": "hú"
     },
+    "狖": {
+      "readings": [
+        "yòu"
+      ],
+      "common": "yòu"
+    },
     "狗": {
       "readings": [
         "gǒu"
       ],
       "common": "gǒu"
+    },
+    "狡": {
+      "readings": [
+        "jiǎo"
+      ],
+      "common": "jiǎo"
+    },
+    "狩": {
+      "readings": [
+        "shòu"
+      ],
+      "common": "shòu"
     },
     "独": {
       "readings": [
@@ -8855,6 +10064,13 @@
       ],
       "common": "liè"
     },
+    "猗": {
+      "readings": [
+        "yī",
+        "yǐ"
+      ],
+      "common": "yī"
+    },
     "猛": {
       "readings": [
         "měng"
@@ -8873,11 +10089,23 @@
       ],
       "common": "náo"
     },
+    "猴": {
+      "readings": [
+        "hóu"
+      ],
+      "common": "hóu"
+    },
     "猿": {
       "readings": [
         "yuán"
       ],
       "common": "yuán"
+    },
+    "玄": {
+      "readings": [
+        "xuán"
+      ],
+      "common": "xuán"
     },
     "率": {
       "readings": [
@@ -8899,6 +10127,12 @@
       ],
       "common": "wáng"
     },
+    "玖": {
+      "readings": [
+        "jiǔ"
+      ],
+      "common": "jiǔ"
+    },
     "环": {
       "readings": [
         "huán"
@@ -8910,6 +10144,18 @@
         "xiàn"
       ],
       "common": "xiàn"
+    },
+    "玳": {
+      "readings": [
+        "dài"
+      ],
+      "common": "dài"
+    },
+    "玺": {
+      "readings": [
+        "xǐ"
+      ],
+      "common": "xǐ"
     },
     "玻": {
       "readings": [
@@ -8971,6 +10217,18 @@
       ],
       "common": "yá"
     },
+    "琐": {
+      "readings": [
+        "suǒ"
+      ],
+      "common": "suǒ"
+    },
+    "琚": {
+      "readings": [
+        "jū"
+      ],
+      "common": "jū"
+    },
     "琴": {
       "readings": [
         "qín"
@@ -8994,6 +10252,18 @@
         "qióng"
       ],
       "common": "qióng"
+    },
+    "瑁": {
+      "readings": [
+        "mào"
+      ],
+      "common": "mào"
+    },
+    "瑞": {
+      "readings": [
+        "ruì"
+      ],
+      "common": "ruì"
     },
     "瑟": {
       "readings": [
@@ -9036,6 +10306,19 @@
         "piáo"
       ],
       "common": "piáo"
+    },
+    "瓦": {
+      "readings": [
+        "wǎ",
+        "wà"
+      ],
+      "common": "wǎ"
+    },
+    "甍": {
+      "readings": [
+        "méng"
+      ],
+      "common": "méng"
     },
     "甚": {
       "readings": [
@@ -9092,11 +10375,25 @@
       ],
       "common": "shēn"
     },
+    "电": {
+      "readings": [
+        "diàn"
+      ],
+      "common": "diàn"
+    },
     "男": {
       "readings": [
         "nán"
       ],
       "common": "nán"
+    },
+    "甸": {
+      "readings": [
+        "diàn",
+        "shèng",
+        "tián"
+      ],
+      "common": "diàn"
     },
     "画": {
       "readings": [
@@ -9152,6 +10449,13 @@
       ],
       "common": "qí"
     },
+    "番": {
+      "readings": [
+        "fān",
+        "pān"
+      ],
+      "common": "fān"
+    },
     "疆": {
       "readings": [
         "jiāng",
@@ -9196,11 +10500,30 @@
       ],
       "common": "chī"
     },
+    "痾": {
+      "readings": [
+        "kē",
+        "ē"
+      ],
+      "common": "kē"
+    },
+    "瘗": {
+      "readings": [
+        "yì"
+      ],
+      "common": "yì"
+    },
     "瘦": {
       "readings": [
         "shòu"
       ],
       "common": "shòu"
+    },
+    "瘳": {
+      "readings": [
+        "chōu"
+      ],
+      "common": "chōu"
     },
     "瘴": {
       "readings": [
@@ -9309,6 +10632,12 @@
       ],
       "common": "gài"
     },
+    "盗": {
+      "readings": [
+        "dào"
+      ],
+      "common": "dào"
+    },
     "盘": {
       "readings": [
         "pán"
@@ -9347,12 +10676,24 @@
       ],
       "common": "xiāng"
     },
+    "盼": {
+      "readings": [
+        "pàn"
+      ],
+      "common": "pàn"
+    },
     "省": {
       "readings": [
         "shěng",
         "xǐng"
       ],
       "common": "shěng"
+    },
+    "眇": {
+      "readings": [
+        "miǎo"
+      ],
+      "common": "miǎo"
     },
     "眈": {
       "readings": [
@@ -9391,6 +10732,12 @@
       ],
       "common": "zì"
     },
+    "眺": {
+      "readings": [
+        "tiào"
+      ],
+      "common": "tiào"
+    },
     "眼": {
       "readings": [
         "yǎn"
@@ -9405,6 +10752,12 @@
         "zhe"
       ],
       "common": "zhuó"
+    },
+    "睇": {
+      "readings": [
+        "dì"
+      ],
+      "common": "dì"
     },
     "睡": {
       "readings": [
@@ -9507,6 +10860,12 @@
       ],
       "common": "shí"
     },
+    "矶": {
+      "readings": [
+        "jī"
+      ],
+      "common": "jī"
+    },
     "砀": {
       "readings": [
         "dàng"
@@ -9532,6 +10891,12 @@
       ],
       "common": "dǐ"
     },
+    "砧": {
+      "readings": [
+        "zhēn"
+      ],
+      "common": "zhēn"
+    },
     "砯": {
       "readings": [
         "pīng"
@@ -9550,6 +10915,13 @@
       ],
       "common": "lì"
     },
+    "硕": {
+      "readings": [
+        "shuò",
+        "shí"
+      ],
+      "common": "shuò"
+    },
     "碍": {
       "readings": [
         "ài"
@@ -9561,6 +10933,12 @@
         "suì"
       ],
       "common": "suì"
+    },
+    "碑": {
+      "readings": [
+        "bēi"
+      ],
+      "common": "bēi"
     },
     "碣": {
       "readings": [
@@ -9580,6 +10958,12 @@
         "niǎn"
       ],
       "common": "niǎn"
+    },
+    "磊": {
+      "readings": [
+        "lěi"
+      ],
+      "common": "lěi"
     },
     "磐": {
       "readings": [
@@ -9606,6 +10990,19 @@
       ],
       "common": "dèng"
     },
+    "磻": {
+      "readings": [
+        "bō",
+        "pán"
+      ],
+      "common": "pán"
+    },
+    "示": {
+      "readings": [
+        "shì"
+      ],
+      "common": "shì"
+    },
     "礼": {
       "readings": [
         "lǐ"
@@ -9617,6 +11014,12 @@
         "shè"
       ],
       "common": "shè"
+    },
+    "祁": {
+      "readings": [
+        "qí"
+      ],
+      "common": "qí"
     },
     "祖": {
       "readings": [
@@ -9674,6 +11077,12 @@
       ],
       "common": "jīn"
     },
+    "禄": {
+      "readings": [
+        "lù"
+      ],
+      "common": "lù"
+    },
     "禅": {
       "readings": [
         "chán",
@@ -9717,6 +11126,12 @@
       ],
       "common": "sī"
     },
+    "秉": {
+      "readings": [
+        "bǐng"
+      ],
+      "common": "bǐng"
+    },
     "秋": {
       "readings": [
         "qiū"
@@ -9730,6 +11145,12 @@
         "zhòng"
       ],
       "common": "zhǒng"
+    },
+    "秣": {
+      "readings": [
+        "mò"
+      ],
+      "common": "mò"
     },
     "秦": {
       "readings": [
@@ -9763,6 +11184,18 @@
       ],
       "common": "yí"
     },
+    "秽": {
+      "readings": [
+        "huì"
+      ],
+      "common": "huì"
+    },
+    "秾": {
+      "readings": [
+        "nóng"
+      ],
+      "common": "nóng"
+    },
     "稀": {
       "readings": [
         "xī"
@@ -9782,11 +11215,29 @@
       ],
       "common": "shāo"
     },
+    "税": {
+      "readings": [
+        "shuì"
+      ],
+      "common": "shuì"
+    },
+    "稗": {
+      "readings": [
+        "bài"
+      ],
+      "common": "bài"
+    },
     "稚": {
       "readings": [
         "zhì"
       ],
       "common": "zhì"
+    },
+    "稳": {
+      "readings": [
+        "wěn"
+      ],
+      "common": "wěn"
     },
     "稷": {
       "readings": [
@@ -9799,6 +11250,24 @@
         "dào"
       ],
       "common": "dào"
+    },
+    "稼": {
+      "readings": [
+        "jià"
+      ],
+      "common": "jià"
+    },
+    "穑": {
+      "readings": [
+        "sè"
+      ],
+      "common": "sè"
+    },
+    "穗": {
+      "readings": [
+        "suì"
+      ],
+      "common": "suì"
     },
     "穴": {
       "readings": [
@@ -9844,6 +11313,19 @@
       ],
       "common": "tū"
     },
+    "窈": {
+      "readings": [
+        "yǎo"
+      ],
+      "common": "yǎo"
+    },
+    "窕": {
+      "readings": [
+        "tiǎo",
+        "yáo"
+      ],
+      "common": "tiǎo"
+    },
     "窗": {
       "readings": [
         "chuāng"
@@ -9855,6 +11337,12 @@
         "jiǒng"
       ],
       "common": "jiǒng"
+    },
+    "窟": {
+      "readings": [
+        "kū"
+      ],
+      "common": "kū"
     },
     "窥": {
       "readings": [
@@ -9886,6 +11374,12 @@
         "shù"
       ],
       "common": "shù"
+    },
+    "竞": {
+      "readings": [
+        "jìng"
+      ],
+      "common": "jìng"
     },
     "竟": {
       "readings": [
@@ -9941,6 +11435,12 @@
       ],
       "common": "dǔ"
     },
+    "笆": {
+      "readings": [
+        "bā"
+      ],
+      "common": "bā"
+    },
     "笑": {
       "readings": [
         "xiào"
@@ -9989,6 +11489,12 @@
       ],
       "common": "dì"
     },
+    "笺": {
+      "readings": [
+        "jiān"
+      ],
+      "common": "jiān"
+    },
     "笼": {
       "readings": [
         "lóng",
@@ -10001,6 +11507,18 @@
         "děng"
       ],
       "common": "děng"
+    },
+    "筌": {
+      "readings": [
+        "quán"
+      ],
+      "common": "quán"
+    },
+    "筐": {
+      "readings": [
+        "kuāng"
+      ],
+      "common": "kuāng"
     },
     "筑": {
       "readings": [
@@ -10142,6 +11660,18 @@
       ],
       "common": "cù"
     },
+    "簟": {
+      "readings": [
+        "diàn"
+      ],
+      "common": "diàn"
+    },
+    "簧": {
+      "readings": [
+        "huáng"
+      ],
+      "common": "huáng"
+    },
     "簪": {
       "readings": [
         "zān"
@@ -10210,6 +11740,18 @@
       ],
       "common": "liáng"
     },
+    "粱": {
+      "readings": [
+        "liáng"
+      ],
+      "common": "liáng"
+    },
+    "粲": {
+      "readings": [
+        "càn"
+      ],
+      "common": "càn"
+    },
     "精": {
       "readings": [
         "jīng"
@@ -10223,6 +11765,19 @@
       ],
       "common": "sǎn"
     },
+    "糅": {
+      "readings": [
+        "róu"
+      ],
+      "common": "róu"
+    },
+    "系": {
+      "readings": [
+        "jì",
+        "xì"
+      ],
+      "common": "xì"
+    },
     "素": {
       "readings": [
         "sù"
@@ -10234,6 +11789,12 @@
         "suǒ"
       ],
       "common": "suǒ"
+    },
+    "紧": {
+      "readings": [
+        "jǐn"
+      ],
+      "common": "jǐn"
     },
     "紫": {
       "readings": [
@@ -10261,6 +11822,18 @@
       ],
       "common": "xù"
     },
+    "絷": {
+      "readings": [
+        "zhí"
+      ],
+      "common": "zhí"
+    },
+    "綦": {
+      "readings": [
+        "qí"
+      ],
+      "common": "qí"
+    },
     "綮": {
       "readings": [
         "qìng",
@@ -10268,12 +11841,30 @@
       ],
       "common": "qìng"
     },
+    "縠": {
+      "readings": [
+        "hú"
+      ],
+      "common": "hú"
+    },
+    "縢": {
+      "readings": [
+        "téng"
+      ],
+      "common": "téng"
+    },
     "繁": {
       "readings": [
         "fán",
         "pó"
       ],
       "common": "fán"
+    },
+    "纠": {
+      "readings": [
+        "jiū"
+      ],
+      "common": "jiū"
     },
     "纡": {
       "readings": [
@@ -10358,6 +11949,13 @@
       ],
       "common": "zhǐ"
     },
+    "纹": {
+      "readings": [
+        "wén",
+        "wèn"
+      ],
+      "common": "wén"
+    },
     "线": {
       "readings": [
         "xiàn"
@@ -10388,6 +11986,12 @@
         "zhōng"
       ],
       "common": "zhōng"
+    },
+    "绍": {
+      "readings": [
+        "shào"
+      ],
+      "common": "shào"
     },
     "经": {
       "readings": [
@@ -10427,6 +12031,12 @@
       ],
       "common": "jué"
     },
+    "绡": {
+      "readings": [
+        "xiāo"
+      ],
+      "common": "xiāo"
+    },
     "绦": {
       "readings": [
         "tāo"
@@ -10439,11 +12049,47 @@
       ],
       "common": "jì"
     },
+    "绪": {
+      "readings": [
+        "xù"
+      ],
+      "common": "xù"
+    },
+    "续": {
+      "readings": [
+        "xù"
+      ],
+      "common": "xù"
+    },
+    "绮": {
+      "readings": [
+        "qǐ"
+      ],
+      "common": "qǐ"
+    },
     "绳": {
       "readings": [
         "shéng"
       ],
       "common": "shéng"
+    },
+    "维": {
+      "readings": [
+        "wéi"
+      ],
+      "common": "wéi"
+    },
+    "绵": {
+      "readings": [
+        "mián"
+      ],
+      "common": "mián"
+    },
+    "绸": {
+      "readings": [
+        "chóu"
+      ],
+      "common": "chóu"
     },
     "绿": {
       "readings": [
@@ -10472,11 +12118,23 @@
       ],
       "common": "yùn"
     },
+    "缓": {
+      "readings": [
+        "huǎn"
+      ],
+      "common": "huǎn"
+    },
     "缕": {
       "readings": [
         "lǚ"
       ],
       "common": "lǚ"
+    },
+    "编": {
+      "readings": [
+        "biān"
+      ],
+      "common": "biān"
     },
     "缘": {
       "readings": [
@@ -10529,6 +12187,22 @@
       ],
       "common": "suō"
     },
+    "缪": {
+      "readings": [
+        "liǎo",
+        "móu",
+        "miù",
+        "miào",
+        "mù"
+      ],
+      "common": "móu"
+    },
+    "缭": {
+      "readings": [
+        "liáo"
+      ],
+      "common": "liáo"
+    },
     "缺": {
       "readings": [
         "quē"
@@ -10578,6 +12252,12 @@
         "zhì"
       ],
       "common": "zhì"
+    },
+    "罴": {
+      "readings": [
+        "pí"
+      ],
+      "common": "pí"
     },
     "罹": {
       "readings": [
@@ -10652,6 +12332,12 @@
       ],
       "common": "wēng"
     },
+    "翅": {
+      "readings": [
+        "chì"
+      ],
+      "common": "chì"
+    },
     "翔": {
       "readings": [
         "xiáng"
@@ -10664,11 +12350,24 @@
       ],
       "common": "xī"
     },
+    "翘": {
+      "readings": [
+        "qiáo",
+        "qiào"
+      ],
+      "common": "qiáo"
+    },
     "翠": {
       "readings": [
         "cuì"
       ],
       "common": "cuì"
+    },
+    "翩": {
+      "readings": [
+        "piān"
+      ],
+      "common": "piān"
     },
     "翳": {
       "readings": [
@@ -10761,11 +12460,23 @@
       ],
       "common": "dān"
     },
+    "耿": {
+      "readings": [
+        "gěng"
+      ],
+      "common": "gěng"
+    },
     "聂": {
       "readings": [
         "niè"
       ],
       "common": "niè"
+    },
+    "聆": {
+      "readings": [
+        "líng"
+      ],
+      "common": "líng"
     },
     "聊": {
       "readings": [
@@ -10905,6 +12616,12 @@
         "xū"
       ],
       "common": "xū"
+    },
+    "胧": {
+      "readings": [
+        "lóng"
+      ],
+      "common": "lóng"
     },
     "胶": {
       "readings": [
@@ -11073,6 +12790,12 @@
       ],
       "common": "chōng"
     },
+    "舅": {
+      "readings": [
+        "jiù"
+      ],
+      "common": "jiù"
+    },
     "舍": {
       "readings": [
         "shě",
@@ -11098,6 +12821,12 @@
       ],
       "common": "zhōu"
     },
+    "航": {
+      "readings": [
+        "háng"
+      ],
+      "common": "háng"
+    },
     "舫": {
       "readings": [
         "fǎng"
@@ -11116,6 +12845,12 @@
       ],
       "common": "cāng"
     },
+    "舴": {
+      "readings": [
+        "zé"
+      ],
+      "common": "zé"
+    },
     "船": {
       "readings": [
         "chuán"
@@ -11127,6 +12862,12 @@
         "tǐng"
       ],
       "common": "tǐng"
+    },
+    "艋": {
+      "readings": [
+        "měng"
+      ],
+      "common": "měng"
     },
     "良": {
       "readings": [
@@ -11152,12 +12893,25 @@
       ],
       "common": "yàn"
     },
+    "艾": {
+      "readings": [
+        "yì",
+        "ài"
+      ],
+      "common": "ài"
+    },
     "节": {
       "readings": [
         "jié",
         "jiē"
       ],
       "common": "jié"
+    },
+    "芒": {
+      "readings": [
+        "máng"
+      ],
+      "common": "máng"
     },
     "芙": {
       "readings": [
@@ -11190,6 +12944,24 @@
       ],
       "common": "lú"
     },
+    "芩": {
+      "readings": [
+        "qín"
+      ],
+      "common": "qín"
+    },
+    "芭": {
+      "readings": [
+        "bā"
+      ],
+      "common": "bā"
+    },
+    "芰": {
+      "readings": [
+        "jì"
+      ],
+      "common": "jì"
+    },
     "花": {
       "readings": [
         "huā"
@@ -11201,6 +12973,18 @@
         "fāng"
       ],
       "common": "fāng"
+    },
+    "芷": {
+      "readings": [
+        "zhǐ"
+      ],
+      "common": "zhǐ"
+    },
+    "芹": {
+      "readings": [
+        "qín"
+      ],
+      "common": "qín"
     },
     "芽": {
       "readings": [
@@ -11220,6 +13004,12 @@
       ],
       "common": "cāng"
     },
+    "苎": {
+      "readings": [
+        "zhù"
+      ],
+      "common": "zhù"
+    },
     "苏": {
       "readings": [
         "sū",
@@ -11232,6 +13022,12 @@
         "yuàn"
       ],
       "common": "yuàn"
+    },
+    "苒": {
+      "readings": [
+        "rǎn"
+      ],
+      "common": "rǎn"
     },
     "苔": {
       "readings": [
@@ -11284,6 +13080,13 @@
       ],
       "common": "yīng"
     },
+    "苹": {
+      "readings": [
+        "píng",
+        "pēng"
+      ],
+      "common": "píng"
+    },
     "茂": {
       "readings": [
         "mào"
@@ -11302,6 +13105,18 @@
       ],
       "common": "máo"
     },
+    "茎": {
+      "readings": [
+        "jīng"
+      ],
+      "common": "jīng"
+    },
+    "茕": {
+      "readings": [
+        "qióng"
+      ],
+      "common": "qióng"
+    },
     "茫": {
       "readings": [
         "máng"
@@ -11319,6 +13134,12 @@
         "chá"
       ],
       "common": "chá"
+    },
+    "茹": {
+      "readings": [
+        "rú"
+      ],
+      "common": "rú"
     },
     "荆": {
       "readings": [
@@ -11351,6 +13172,12 @@
       ],
       "common": "huāng"
     },
+    "荔": {
+      "readings": [
+        "lì"
+      ],
+      "common": "lì"
+    },
     "荚": {
       "readings": [
         "jiá"
@@ -11376,6 +13203,12 @@
       ],
       "common": "róng"
     },
+    "荪": {
+      "readings": [
+        "sūn"
+      ],
+      "common": "sūn"
+    },
     "荫": {
       "readings": [
         "yīn",
@@ -11394,6 +13227,18 @@
         "hé"
       ],
       "common": "hé"
+    },
+    "荻": {
+      "readings": [
+        "dí"
+      ],
+      "common": "dí"
+    },
+    "荼": {
+      "readings": [
+        "tú"
+      ],
+      "common": "tú"
     },
     "莓": {
       "readings": [
@@ -11445,6 +13290,21 @@
       ],
       "common": "jú"
     },
+    "菌": {
+      "readings": [
+        "jūn",
+        "jùn"
+      ],
+      "common": "jūn"
+    },
+    "菑": {
+      "readings": [
+        "zī",
+        "zì",
+        "zāi"
+      ],
+      "common": "zī"
+    },
     "菜": {
       "readings": [
         "cài"
@@ -11464,6 +13324,24 @@
       ],
       "common": "fēi"
     },
+    "菽": {
+      "readings": [
+        "shū"
+      ],
+      "common": "shū"
+    },
+    "萁": {
+      "readings": [
+        "qí"
+      ],
+      "common": "qí"
+    },
+    "萃": {
+      "readings": [
+        "cuì"
+      ],
+      "common": "cuì"
+    },
     "萄": {
       "readings": [
         "táo"
@@ -11481,6 +13359,12 @@
         "píng"
       ],
       "common": "píng"
+    },
+    "萝": {
+      "readings": [
+        "luó"
+      ],
+      "common": "luó"
     },
     "萤": {
       "readings": [
@@ -11512,6 +13396,12 @@
       ],
       "common": "yú"
     },
+    "萼": {
+      "readings": [
+        "è"
+      ],
+      "common": "è"
+    },
     "落": {
       "readings": [
         "là",
@@ -11519,6 +13409,14 @@
         "lào"
       ],
       "common": "là"
+    },
+    "著": {
+      "readings": [
+        "zhù",
+        "zhuó",
+        "zhe"
+      ],
+      "common": "zhù"
     },
     "葚": {
       "readings": [
@@ -11551,11 +13449,29 @@
       ],
       "common": "jiā"
     },
+    "葳": {
+      "readings": [
+        "wēi"
+      ],
+      "common": "wēi"
+    },
     "葵": {
       "readings": [
         "kuí"
       ],
       "common": "kuí"
+    },
+    "葺": {
+      "readings": [
+        "qì"
+      ],
+      "common": "qì"
+    },
+    "蒂": {
+      "readings": [
+        "dì"
+      ],
+      "common": "dì"
     },
     "蒌": {
       "readings": [
@@ -11601,6 +13517,12 @@
       ],
       "common": "hāo"
     },
+    "蓁": {
+      "readings": [
+        "zhēn"
+      ],
+      "common": "zhēn"
+    },
     "蓉": {
       "readings": [
         "róng"
@@ -11637,6 +13559,13 @@
       ],
       "common": "péng"
     },
+    "蓼": {
+      "readings": [
+        "liǎo",
+        "lù"
+      ],
+      "common": "liǎo"
+    },
     "蔌": {
       "readings": [
         "sù"
@@ -11656,6 +13585,12 @@
       ],
       "common": "wèi"
     },
+    "蔷": {
+      "readings": [
+        "qiáng"
+      ],
+      "common": "qiáng"
+    },
     "蔽": {
       "readings": [
         "bì"
@@ -11667,6 +13602,36 @@
         "fán"
       ],
       "common": "fán"
+    },
+    "蕉": {
+      "readings": [
+        "jiāo"
+      ],
+      "common": "jiāo"
+    },
+    "蕊": {
+      "readings": [
+        "ruǐ"
+      ],
+      "common": "ruǐ"
+    },
+    "蕙": {
+      "readings": [
+        "huì"
+      ],
+      "common": "huì"
+    },
+    "蕡": {
+      "readings": [
+        "fén"
+      ],
+      "common": "fén"
+    },
+    "蕤": {
+      "readings": [
+        "ruí"
+      ],
+      "common": "ruí"
     },
     "蕲": {
       "readings": [
@@ -11687,6 +13652,18 @@
         "wēi"
       ],
       "common": "wēi"
+    },
+    "薜": {
+      "readings": [
+        "bì"
+      ],
+      "common": "bì"
+    },
+    "薠": {
+      "readings": [
+        "fán"
+      ],
+      "common": "fán"
     },
     "薪": {
       "readings": [
@@ -11714,6 +13691,18 @@
       ],
       "common": "ǒu"
     },
+    "藘": {
+      "readings": [
+        "lǘ"
+      ],
+      "common": "lǘ"
+    },
+    "藜": {
+      "readings": [
+        "lí"
+      ],
+      "common": "lí"
+    },
     "藤": {
       "readings": [
         "téng"
@@ -11725,6 +13714,19 @@
         "zǎo"
       ],
       "common": "zǎo"
+    },
+    "蘅": {
+      "readings": [
+        "héng"
+      ],
+      "common": "héng"
+    },
+    "蘋": {
+      "readings": [
+        "pín",
+        "píng"
+      ],
+      "common": "pín"
     },
     "虎": {
       "readings": [
@@ -11756,6 +13758,30 @@
       ],
       "common": "yú"
     },
+    "虫": {
+      "readings": [
+        "chóng"
+      ],
+      "common": "chóng"
+    },
+    "虬": {
+      "readings": [
+        "qiú"
+      ],
+      "common": "qiú"
+    },
+    "虮": {
+      "readings": [
+        "jǐ"
+      ],
+      "common": "jǐ"
+    },
+    "虱": {
+      "readings": [
+        "shī"
+      ],
+      "common": "shī"
+    },
     "虹": {
       "readings": [
         "hóng"
@@ -11767,6 +13793,12 @@
         "suī"
       ],
       "common": "suī"
+    },
+    "蚁": {
+      "readings": [
+        "yǐ"
+      ],
+      "common": "yǐ"
     },
     "蚊": {
       "readings": [
@@ -11799,6 +13831,30 @@
       ],
       "common": "wā"
     },
+    "蛛": {
+      "readings": [
+        "zhū"
+      ],
+      "common": "zhū"
+    },
+    "蛟": {
+      "readings": [
+        "jiāo"
+      ],
+      "common": "jiāo"
+    },
+    "蛩": {
+      "readings": [
+        "qióng"
+      ],
+      "common": "qióng"
+    },
+    "蛮": {
+      "readings": [
+        "mán"
+      ],
+      "common": "mán"
+    },
     "蛱": {
       "readings": [
         "jiá"
@@ -11817,6 +13873,12 @@
         "shǔ"
       ],
       "common": "shǔ"
+    },
+    "蜂": {
+      "readings": [
+        "fēng"
+      ],
+      "common": "fēng"
     },
     "蜉": {
       "readings": [
@@ -11878,6 +13940,12 @@
       ],
       "common": "róng"
     },
+    "螭": {
+      "readings": [
+        "chī"
+      ],
+      "common": "chī"
+    },
     "螯": {
       "readings": [
         "áo"
@@ -11934,6 +14002,12 @@
       ],
       "common": "jiē"
     },
+    "衙": {
+      "readings": [
+        "yá"
+      ],
+      "common": "yá"
+    },
     "衡": {
       "readings": [
         "héng"
@@ -11971,11 +14045,29 @@
       ],
       "common": "shuāi"
     },
+    "衾": {
+      "readings": [
+        "qīn"
+      ],
+      "common": "qīn"
+    },
     "衿": {
       "readings": [
         "jīn"
       ],
       "common": "jīn"
+    },
+    "袂": {
+      "readings": [
+        "mèi"
+      ],
+      "common": "mèi"
+    },
+    "袅": {
+      "readings": [
+        "niǎo"
+      ],
+      "common": "niǎo"
     },
     "袍": {
       "readings": [
@@ -11994,6 +14086,12 @@
         "xiù"
       ],
       "common": "xiù"
+    },
+    "袜": {
+      "readings": [
+        "wà"
+      ],
+      "common": "wà"
     },
     "被": {
       "readings": [
@@ -12051,6 +14149,25 @@
         "shang"
       ],
       "common": "cháng"
+    },
+    "褋": {
+      "readings": [
+        "dié"
+      ],
+      "common": "dié"
+    },
+    "褪": {
+      "readings": [
+        "tuì",
+        "tùn"
+      ],
+      "common": "tuì"
+    },
+    "褰": {
+      "readings": [
+        "qiān"
+      ],
+      "common": "qiān"
     },
     "褶": {
       "readings": [
@@ -12140,6 +14257,19 @@
       ],
       "common": "jué"
     },
+    "觏": {
+      "readings": [
+        "gòu"
+      ],
+      "common": "gòu"
+    },
+    "觑": {
+      "readings": [
+        "qù",
+        "qū"
+      ],
+      "common": "qù"
+    },
     "角": {
       "readings": [
         "jiǎo",
@@ -12167,11 +14297,23 @@
       ],
       "common": "yán"
     },
+    "訾": {
+      "readings": [
+        "zī"
+      ],
+      "common": "zī"
+    },
     "誓": {
       "readings": [
         "shì"
       ],
       "common": "shì"
+    },
+    "警": {
+      "readings": [
+        "jǐng"
+      ],
+      "common": "jǐng"
     },
     "譬": {
       "readings": [
@@ -12190,6 +14332,12 @@
         "rèn"
       ],
       "common": "rèn"
+    },
+    "讨": {
+      "readings": [
+        "tǎo"
+      ],
+      "common": "tǎo"
     },
     "让": {
       "readings": [
@@ -12221,6 +14369,18 @@
       ],
       "common": "jiǎng"
     },
+    "讵": {
+      "readings": [
+        "jù"
+      ],
+      "common": "jù"
+    },
+    "讶": {
+      "readings": [
+        "yà"
+      ],
+      "common": "yà"
+    },
     "许": {
       "readings": [
         "hǔ",
@@ -12246,6 +14406,12 @@
         "fǎng"
       ],
       "common": "fǎng"
+    },
+    "证": {
+      "readings": [
+        "zhèng"
+      ],
+      "common": "zhèng"
     },
     "评": {
       "readings": [
@@ -12290,6 +14456,12 @@
       ],
       "common": "zhào"
     },
+    "试": {
+      "readings": [
+        "shì"
+      ],
+      "common": "shì"
+    },
     "诗": {
       "readings": [
         "shī"
@@ -12319,6 +14491,12 @@
         "dàn"
       ],
       "common": "dàn"
+    },
+    "诟": {
+      "readings": [
+        "gòu"
+      ],
+      "common": "gòu"
     },
     "详": {
       "readings": [
@@ -12525,6 +14703,12 @@
       ],
       "common": "yù"
     },
+    "豳": {
+      "readings": [
+        "bīn"
+      ],
+      "common": "bīn"
+    },
     "豹": {
       "readings": [
         "bào"
@@ -12542,6 +14726,13 @@
         "diāo"
       ],
       "common": "diāo"
+    },
+    "貆": {
+      "readings": [
+        "huán",
+        "huān"
+      ],
+      "common": "huán"
     },
     "貌": {
       "readings": [
@@ -12615,6 +14806,12 @@
       ],
       "common": "jiàn"
     },
+    "贴": {
+      "readings": [
+        "tiē"
+      ],
+      "common": "tiē"
+    },
     "贵": {
       "readings": [
         "guì"
@@ -12632,6 +14829,12 @@
         "fèi"
       ],
       "common": "fèi"
+    },
+    "贺": {
+      "readings": [
+        "hè"
+      ],
+      "common": "hè"
     },
     "贻": {
       "readings": [
@@ -12700,6 +14903,12 @@
       ],
       "common": "zhuàn"
     },
+    "赠": {
+      "readings": [
+        "zèng"
+      ],
+      "common": "zèng"
+    },
     "赢": {
       "readings": [
         "yíng"
@@ -12742,6 +14951,12 @@
       ],
       "common": "chèn"
     },
+    "超": {
+      "readings": [
+        "chāo"
+      ],
+      "common": "chāo"
+    },
     "越": {
       "readings": [
         "yuè"
@@ -12766,6 +14981,18 @@
         "zhǐ"
       ],
       "common": "zhǐ"
+    },
+    "跋": {
+      "readings": [
+        "bá"
+      ],
+      "common": "bá"
+    },
+    "跎": {
+      "readings": [
+        "tuó"
+      ],
+      "common": "tuó"
     },
     "跐": {
       "readings": [
@@ -12799,6 +15026,12 @@
       ],
       "common": "tiào"
     },
+    "跸": {
+      "readings": [
+        "bì"
+      ],
+      "common": "bì"
+    },
     "踌": {
       "readings": [
         "chóu"
@@ -12823,6 +15056,12 @@
       ],
       "common": "zōng"
     },
+    "蹀": {
+      "readings": [
+        "dié"
+      ],
+      "common": "dié"
+    },
     "蹄": {
       "readings": [
         "tí"
@@ -12841,11 +15080,29 @@
       ],
       "common": "dǎo"
     },
+    "蹉": {
+      "readings": [
+        "cuō"
+      ],
+      "common": "cuō"
+    },
+    "蹙": {
+      "readings": [
+        "cù"
+      ],
+      "common": "cù"
+    },
     "蹰": {
       "readings": [
         "chú"
       ],
       "common": "chú"
+    },
+    "蹴": {
+      "readings": [
+        "cù"
+      ],
+      "common": "cù"
     },
     "躁": {
       "readings": [
@@ -12859,6 +15116,18 @@
       ],
       "common": "chú"
     },
+    "躐": {
+      "readings": [
+        "liè"
+      ],
+      "common": "liè"
+    },
+    "躞": {
+      "readings": [
+        "xiè"
+      ],
+      "common": "xiè"
+    },
     "身": {
       "readings": [
         "shēn"
@@ -12870,6 +15139,12 @@
         "gōng"
       ],
       "common": "gōng"
+    },
+    "躯": {
+      "readings": [
+        "qū"
+      ],
+      "common": "qū"
     },
     "軱": {
       "readings": [
@@ -12904,6 +15179,12 @@
       ],
       "common": "lún"
     },
+    "软": {
+      "readings": [
+        "ruǎn"
+      ],
+      "common": "ruǎn"
+    },
     "轻": {
       "readings": [
         "qīng"
@@ -12935,6 +15216,12 @@
       ],
       "common": "fǔ"
     },
+    "辈": {
+      "readings": [
+        "bèi"
+      ],
+      "common": "bèi"
+    },
     "辉": {
       "readings": [
         "huī"
@@ -12946,6 +15233,12 @@
         "chuò"
       ],
       "common": "chuò"
+    },
+    "辐": {
+      "readings": [
+        "fú"
+      ],
+      "common": "fú"
     },
     "输": {
       "readings": [
@@ -12959,6 +15252,13 @@
       ],
       "common": "pèi"
     },
+    "辗": {
+      "readings": [
+        "niǎn",
+        "zhǎn"
+      ],
+      "common": "zhǎn"
+    },
     "辙": {
       "readings": [
         "zhé"
@@ -12970,6 +15270,12 @@
         "xīn"
       ],
       "common": "xīn"
+    },
+    "辜": {
+      "readings": [
+        "gū"
+      ],
+      "common": "gū"
     },
     "辞": {
       "readings": [
@@ -13008,6 +15314,12 @@
       ],
       "common": "biān"
     },
+    "辽": {
+      "readings": [
+        "liáo"
+      ],
+      "common": "liáo"
+    },
     "达": {
       "readings": [
         "dá"
@@ -13033,6 +15345,12 @@
         "guō"
       ],
       "common": "guò"
+    },
+    "迈": {
+      "readings": [
+        "mài"
+      ],
+      "common": "mài"
     },
     "迎": {
       "readings": [
@@ -13085,6 +15403,12 @@
       ],
       "common": "yuǎn"
     },
+    "违": {
+      "readings": [
+        "wéi"
+      ],
+      "common": "wéi"
+    },
     "连": {
       "readings": [
         "lián"
@@ -13110,11 +15434,23 @@
       ],
       "common": "yǐ"
     },
+    "迥": {
+      "readings": [
+        "jiǒng"
+      ],
+      "common": "jiǒng"
+    },
     "迩": {
       "readings": [
         "ěr"
       ],
       "common": "ěr"
+    },
+    "迭": {
+      "readings": [
+        "dié"
+      ],
+      "common": "dié"
     },
     "述": {
       "readings": [
@@ -13141,6 +15477,12 @@
       ],
       "common": "zhuī"
     },
+    "退": {
+      "readings": [
+        "tuì"
+      ],
+      "common": "tuì"
+    },
     "送": {
       "readings": [
         "sòng"
@@ -13158,6 +15500,12 @@
         "táo"
       ],
       "common": "táo"
+    },
+    "逅": {
+      "readings": [
+        "hòu"
+      ],
+      "common": "hòu"
     },
     "逆": {
       "readings": [
@@ -13177,11 +15525,29 @@
       ],
       "common": "xùn"
     },
+    "逍": {
+      "readings": [
+        "xiāo"
+      ],
+      "common": "xiāo"
+    },
+    "透": {
+      "readings": [
+        "tòu"
+      ],
+      "common": "tòu"
+    },
     "逐": {
       "readings": [
         "zhú"
       ],
       "common": "zhú"
+    },
+    "递": {
+      "readings": [
+        "dì"
+      ],
+      "common": "dì"
     },
     "途": {
       "readings": [
@@ -13279,6 +15645,12 @@
       ],
       "common": "yí"
     },
+    "遘": {
+      "readings": [
+        "gòu"
+      ],
+      "common": "gòu"
+    },
     "遣": {
       "readings": [
         "qiǎn"
@@ -13321,11 +15693,35 @@
       ],
       "common": "yāo"
     },
+    "邂": {
+      "readings": [
+        "xiè"
+      ],
+      "common": "xiè"
+    },
     "邃": {
       "readings": [
         "suì"
       ],
       "common": "suì"
+    },
+    "邈": {
+      "readings": [
+        "miǎo"
+      ],
+      "common": "miǎo"
+    },
+    "邑": {
+      "readings": [
+        "yì"
+      ],
+      "common": "yì"
+    },
+    "邙": {
+      "readings": [
+        "máng"
+      ],
+      "common": "máng"
     },
     "那": {
       "readings": [
@@ -13364,6 +15760,12 @@
       ],
       "common": "yù"
     },
+    "郊": {
+      "readings": [
+        "jiāo"
+      ],
+      "common": "jiāo"
+    },
     "郎": {
       "readings": [
         "láng",
@@ -13382,6 +15784,12 @@
         "jùn"
       ],
       "common": "jùn"
+    },
+    "郢": {
+      "readings": [
+        "yǐng"
+      ],
+      "common": "yǐng"
     },
     "郤": {
       "readings": [
@@ -13402,6 +15810,12 @@
       ],
       "common": "guō"
     },
+    "郴": {
+      "readings": [
+        "chēn"
+      ],
+      "common": "chēn"
+    },
     "都": {
       "readings": [
         "dū",
@@ -13414,6 +15828,12 @@
         "bǐ"
       ],
       "common": "bǐ"
+    },
+    "鄜": {
+      "readings": [
+        "fū"
+      ],
+      "common": "fū"
     },
     "酂": {
       "readings": [
@@ -13457,6 +15877,12 @@
         "niàng"
       ],
       "common": "niàng"
+    },
+    "醅": {
+      "readings": [
+        "pēi"
+      ],
+      "common": "pēi"
     },
     "醉": {
       "readings": [
@@ -13515,6 +15941,18 @@
       ],
       "common": "jīn"
     },
+    "釜": {
+      "readings": [
+        "fǔ"
+      ],
+      "common": "fǔ"
+    },
+    "釭": {
+      "readings": [
+        "gāng"
+      ],
+      "common": "gāng"
+    },
     "鉴": {
       "readings": [
         "jiàn"
@@ -13532,6 +15970,12 @@
         "diào"
       ],
       "common": "diào"
+    },
+    "钗": {
+      "readings": [
+        "chāi"
+      ],
+      "common": "chāi"
     },
     "钟": {
       "readings": [
@@ -13582,6 +16026,18 @@
       ],
       "common": "tóng"
     },
+    "铠": {
+      "readings": [
+        "kǎi"
+      ],
+      "common": "kǎi"
+    },
+    "铭": {
+      "readings": [
+        "míng"
+      ],
+      "common": "míng"
+    },
     "银": {
       "readings": [
         "yín"
@@ -13619,6 +16075,12 @@
       ],
       "common": "chú"
     },
+    "锋": {
+      "readings": [
+        "fēng"
+      ],
+      "common": "fēng"
+    },
     "锐": {
       "readings": [
         "ruì"
@@ -13649,6 +16111,18 @@
       ],
       "common": "zhōng"
     },
+    "镇": {
+      "readings": [
+        "zhèn"
+      ],
+      "common": "zhèn"
+    },
+    "镈": {
+      "readings": [
+        "bó"
+      ],
+      "common": "bó"
+    },
     "镕": {
       "readings": [
         "róng"
@@ -13673,6 +16147,19 @@
         "zhǎng"
       ],
       "common": "cháng"
+    },
+    "闉": {
+      "readings": [
+        "yīn"
+      ],
+      "common": "yīn"
+    },
+    "闍": {
+      "readings": [
+        "dū",
+        "shé"
+      ],
+      "common": "dū"
     },
     "门": {
       "readings": [
@@ -13711,6 +16198,19 @@
       ],
       "common": "mǐn"
     },
+    "闷": {
+      "readings": [
+        "mèn",
+        "mēn"
+      ],
+      "common": "mèn"
+    },
+    "闺": {
+      "readings": [
+        "guī"
+      ],
+      "common": "guī"
+    },
     "闻": {
       "readings": [
         "wén"
@@ -13741,6 +16241,12 @@
       ],
       "common": "yuè"
     },
+    "阊": {
+      "readings": [
+        "chāng"
+      ],
+      "common": "chāng"
+    },
     "阑": {
       "readings": [
         "lán"
@@ -13752,6 +16258,12 @@
         "kuò"
       ],
       "common": "kuò"
+    },
+    "阕": {
+      "readings": [
+        "què"
+      ],
+      "common": "què"
     },
     "阙": {
       "readings": [
@@ -13860,6 +16372,12 @@
       ],
       "common": "xiàn"
     },
+    "陟": {
+      "readings": [
+        "zhì"
+      ],
+      "common": "zhì"
+    },
     "院": {
       "readings": [
         "yuàn"
@@ -13889,6 +16407,12 @@
         "péi"
       ],
       "common": "péi"
+    },
+    "陲": {
+      "readings": [
+        "chuí"
+      ],
+      "common": "chuí"
     },
     "陵": {
       "readings": [
@@ -14077,6 +16601,12 @@
       ],
       "common": "xiāo"
     },
+    "震": {
+      "readings": [
+        "zhèn"
+      ],
+      "common": "zhèn"
+    },
     "霎": {
       "readings": [
         "shà"
@@ -14089,6 +16619,12 @@
       ],
       "common": "fēi"
     },
+    "霓": {
+      "readings": [
+        "ní"
+      ],
+      "common": "ní"
+    },
     "霜": {
       "readings": [
         "shuāng"
@@ -14100,6 +16636,18 @@
         "xiá"
       ],
       "common": "xiá"
+    },
+    "霭": {
+      "readings": [
+        "ǎi"
+      ],
+      "common": "ǎi"
+    },
+    "霰": {
+      "readings": [
+        "xiàn"
+      ],
+      "common": "xiàn"
     },
     "露": {
       "readings": [
@@ -14120,11 +16668,23 @@
       ],
       "common": "pī"
     },
+    "霾": {
+      "readings": [
+        "mái"
+      ],
+      "common": "mái"
+    },
     "青": {
       "readings": [
         "qīng"
       ],
       "common": "qīng"
+    },
+    "靖": {
+      "readings": [
+        "jìng"
+      ],
+      "common": "jìng"
     },
     "静": {
       "readings": [
@@ -14155,6 +16715,18 @@
         "gé"
       ],
       "common": "gé"
+    },
+    "鞋": {
+      "readings": [
+        "xié"
+      ],
+      "common": "xié"
+    },
+    "鞍": {
+      "readings": [
+        "ān"
+      ],
+      "common": "ān"
     },
     "鞭": {
       "readings": [
@@ -14240,6 +16812,13 @@
       ],
       "common": "pō"
     },
+    "颈": {
+      "readings": [
+        "gěng",
+        "jǐng"
+      ],
+      "common": "jǐng"
+    },
     "颍": {
       "readings": [
         "yǐng"
@@ -14277,6 +16856,12 @@
       ],
       "common": "tí"
     },
+    "颙": {
+      "readings": [
+        "yóng"
+      ],
+      "common": "yóng"
+    },
     "颛": {
       "readings": [
         "zhuān"
@@ -14308,6 +16893,18 @@
       ],
       "common": "yáng"
     },
+    "飒": {
+      "readings": [
+        "sà"
+      ],
+      "common": "sà"
+    },
+    "飕": {
+      "readings": [
+        "sōu"
+      ],
+      "common": "sōu"
+    },
     "飘": {
       "readings": [
         "piāo"
@@ -14327,6 +16924,12 @@
         "yì"
       ],
       "common": "shí"
+    },
+    "飧": {
+      "readings": [
+        "sūn"
+      ],
+      "common": "sūn"
     },
     "餐": {
       "readings": [
@@ -14352,17 +16955,47 @@
       ],
       "common": "yǐn"
     },
+    "饰": {
+      "readings": [
+        "shì"
+      ],
+      "common": "shì"
+    },
     "饱": {
       "readings": [
         "bǎo"
       ],
       "common": "bǎo"
     },
+    "饶": {
+      "readings": [
+        "ráo"
+      ],
+      "common": "ráo"
+    },
+    "饷": {
+      "readings": [
+        "xiǎng"
+      ],
+      "common": "xiǎng"
+    },
     "饿": {
       "readings": [
         "è"
       ],
       "common": "è"
+    },
+    "馀": {
+      "readings": [
+        "yú"
+      ],
+      "common": "yú"
+    },
+    "馆": {
+      "readings": [
+        "guǎn"
+      ],
+      "common": "guǎn"
     },
     "馑": {
       "readings": [
@@ -14418,6 +17051,18 @@
       ],
       "common": "bó"
     },
+    "驹": {
+      "readings": [
+        "jū"
+      ],
+      "common": "jū"
+    },
+    "驾": {
+      "readings": [
+        "jià"
+      ],
+      "common": "jià"
+    },
     "驿": {
       "readings": [
         "yì"
@@ -14442,11 +17087,23 @@
       ],
       "common": "lí"
     },
+    "骋": {
+      "readings": [
+        "chěng"
+      ],
+      "common": "chěng"
+    },
     "骑": {
       "readings": [
         "qí"
       ],
       "common": "qí"
+    },
+    "骖": {
+      "readings": [
+        "cān"
+      ],
+      "common": "cān"
     },
     "骚": {
       "readings": [
@@ -14498,11 +17155,23 @@
       ],
       "common": "jì"
     },
+    "鬒": {
+      "readings": [
+        "zhěn"
+      ],
+      "common": "zhěn"
+    },
     "鬓": {
       "readings": [
         "bìn"
       ],
       "common": "bìn"
+    },
+    "鬟": {
+      "readings": [
+        "huán"
+      ],
+      "common": "huán"
     },
     "鬼": {
       "readings": [
@@ -14552,12 +17221,24 @@
       ],
       "common": "lú"
     },
+    "鲛": {
+      "readings": [
+        "jiāo"
+      ],
+      "common": "jiāo"
+    },
     "鲜": {
       "readings": [
         "xiān",
         "xiǎn"
       ],
       "common": "xiān"
+    },
+    "鲤": {
+      "readings": [
+        "lǐ"
+      ],
+      "common": "lǐ"
     },
     "鲦": {
       "readings": [
@@ -14650,6 +17331,18 @@
       ],
       "common": "yuān"
     },
+    "鸷": {
+      "readings": [
+        "zhì"
+      ],
+      "common": "zhì"
+    },
+    "鸾": {
+      "readings": [
+        "luán"
+      ],
+      "common": "luán"
+    },
     "鸿": {
       "readings": [
         "hóng"
@@ -14692,17 +17385,35 @@
       ],
       "common": "què"
     },
+    "鹍": {
+      "readings": [
+        "kūn"
+      ],
+      "common": "kūn"
+    },
     "鹏": {
       "readings": [
         "péng"
       ],
       "common": "péng"
     },
+    "鹑": {
+      "readings": [
+        "chún"
+      ],
+      "common": "chún"
+    },
     "鹜": {
       "readings": [
         "wù"
       ],
       "common": "wù"
+    },
+    "鹞": {
+      "readings": [
+        "yào"
+      ],
+      "common": "yào"
     },
     "鹤": {
       "readings": [
@@ -14727,6 +17438,18 @@
         "yīng"
       ],
       "common": "yīng"
+    },
+    "鹿": {
+      "readings": [
+        "lù"
+      ],
+      "common": "lù"
+    },
+    "麋": {
+      "readings": [
+        "mí"
+      ],
+      "common": "mí"
     },
     "麓": {
       "readings": [
@@ -14770,17 +17493,35 @@
       ],
       "common": "lí"
     },
+    "黏": {
+      "readings": [
+        "nián"
+      ],
+      "common": "nián"
+    },
     "黑": {
       "readings": [
         "hēi"
       ],
       "common": "hēi"
     },
+    "黛": {
+      "readings": [
+        "dài"
+      ],
+      "common": "dài"
+    },
     "黠": {
       "readings": [
         "xiá"
       ],
       "common": "xiá"
+    },
+    "黯": {
+      "readings": [
+        "àn"
+      ],
+      "common": "àn"
     },
     "鼐": {
       "readings": [
@@ -14793,6 +17534,18 @@
         "gǔ"
       ],
       "common": "gǔ"
+    },
+    "鼠": {
+      "readings": [
+        "shǔ"
+      ],
+      "common": "shǔ"
+    },
+    "鼻": {
+      "readings": [
+        "bí"
+      ],
+      "common": "bí"
     },
     "齐": {
       "readings": [
