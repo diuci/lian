@@ -260,6 +260,17 @@ html body li {
 }
 .dc-not-found-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 
+/* ── 减少动态效果：动画与平滑滚动一律降级 ───────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+
 /* ── 打印：去外壳与动效，卡片不跨页撕裂 ───────────────────────────── */
 @media print{
   .dc-nav,.dc-foot,.dc-tabbar,.dc-skip-link,.dc-toast,.no-print{display:none!important}
