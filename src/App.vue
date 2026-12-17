@@ -56,18 +56,28 @@ const mode = computed(() => (practicePiece.value ? 'practice' : 'daily'))
 const gameDay = computed(() => (mode.value === 'daily' ? day : today))
 const pick = computed(() => (practicePiece.value ? { pieceId: practicePiece.value, part: practicePart.value } : undefined))
 
+const tagFilter = ref('')
+const stageTags = computed(() => {
+  const m = new Map<string, number>()
+  for (const p of pieces) {
+    if (p.stage !== stage.value) continue
+    for (const t of (p.tags || [])) m.set(t, (m.get(t) || 0) + 1)
+  }
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12)
+})
 const volumes = computed(() => {
   const map = new Map<string, any[]>()
   for (const p of pieces) {
     if (p.stage !== stage.value) continue
+    if (tagFilter.value && !(p.tags || []).includes(tagFilter.value)) continue
     if (!map.has(p.volume)) map.set(p.volume, [])
     map.get(p.volume)!.push(p)
   }
   return [...map.entries()]
 })
-const stageCount = computed(() => pieces.filter((p: any) => p.stage === stage.value).length)
+const stageCount = computed(() => pieces.filter((p: any) => p.stage === stage.value && (!tagFilter.value || (p.tags || []).includes(tagFilter.value))).length)
 
-function setStage(s: string) { stage.value = s; saveStage(s) }
+function setStage(s: string) { stage.value = s; tagFilter.value = ''; saveStage(s) }
 function play(p: any, part = 0) {
   practicePiece.value = p.id
   practicePart.value = part
@@ -150,6 +160,11 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
           <button v-for="s in ['小学', '初中', '高中']" :key="s"
             :class="['pill', stage === s ? 'on' : '']" @click="setStage(s)">{{ s }}</button>
           <span class="dim">{{ tf('browse.count', { n: stageCount }) }}</span>
+        </div>
+        <div v-if="stageTags.length" class="stages theme-row">
+          <span class="dim theme-label">主题</span>
+          <button :class="['pill', tagFilter === '' ? 'on' : '']" @click="tagFilter = ''">全部</button>
+          <button v-for="[tg, n] in stageTags" :key="tg" :class="['pill', tagFilter === tg ? 'on' : '']" @click="tagFilter = tagFilter === tg ? '' : tg">{{ tg }} {{ n }}</button>
         </div>
         <div v-for="[vol, list] in volumes" :key="vol" class="vol">
           <h3>{{ vol }}</h3>
@@ -257,6 +272,8 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 .dim{color:var(--ink-faint);font-size:12.5px}
 .excluded span{display:inline-block;margin-right:10px}
 .stages{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.theme-row{flex-wrap:wrap;margin-top:10px}
+.theme-label{margin-right:2px}
 .pill{
   border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
   border-radius:999px;min-height:36px;padding:6px 14px;cursor:pointer;font-family:var(--serif);font-size:13.5px
