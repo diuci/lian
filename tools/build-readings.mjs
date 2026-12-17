@@ -29,8 +29,8 @@ const ROOT = resolve(HERE, '..')
 const CORPUS = resolve(ROOT, 'src/data/corpus.json')
 const OUT = resolve(ROOT, 'src/data/readings.json')
 
-// 与 src/logic/layout.mjs 的 HAN 同一套范围：CJK 基本区 + 扩展 A + 兼容表意文字。
-const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/
+// 与 src/logic/layout.mjs 的 HAN 同一套范围：Unicode Script=Han（含扩展 A–I）。
+const HAN = /\p{Script=Han}/u
 // 带调拼音的合法形式：小写字母加带调元音；轻声没有声调符号，也算合法。
 const VALID_READING = /^[a-zàáǎāēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+$/
 
@@ -68,8 +68,17 @@ export function corpusChars(corpus) {
   return counts
 }
 
+// pinyin 词典未收录的扩展区生僻字，按 Unicode Unihan kMandarin 补录（仅单读）。
+const READING_OVERRIDES = {
+  '䝙': ['chū'],
+  '䯄': ['guā'],
+  '𬬻': ['lú'],
+  '𬴊': ['lín'],
+}
+
 /** 词典查询：pinyin 的默认风格（带调拼音），heteronym 取全部候选。 */
 export function queryPinyin(ch) {
+  if (READING_OVERRIDES[ch]) return { candidates: [...READING_OVERRIDES[ch]], first: READING_OVERRIDES[ch][0] }
   const all = pinyin(ch, { heteronym: true })
   const first = pinyin(ch)
   return {

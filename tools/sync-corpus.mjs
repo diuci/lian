@@ -96,7 +96,7 @@ export function buildSnapshot() {
     // 小学那些短篇没有全文小节，linesPunct 本身就是全文——把它们列进这份清单，
     // 等于对着读者喊「这里少了」，其实一个字没少。
     const avail = [built.linesChars || 0,
-      (poem.fullLinesPunct || []).reduce((n, x) => n + [...String(x || '')].filter((c) => /[\\u3400-\\u9fff]/.test(c)).length, 0)]
+      (poem.fullLinesPunct || []).reduce((n, x) => n + [...String(x || '')].filter((c) => /\p{Script=Han}/u.test(c)).length, 0)]
     if (poem.recite === 'full' && built.ok && built.playedChars < Math.max(...avail))
       skippedNote.push({ id: poem.id, title: poem.title, reason: '教材要求背诵全文，本站只连得出 ' + built.playedChars + ' 字（仓内另有 ' + Math.max(...avail) + ' 字）' })
     pieces.push({
