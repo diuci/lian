@@ -14,11 +14,13 @@ const props = defineProps<{
   readings: Record<string, { common: string }>
   showTarget: boolean
   showPinyin: boolean
+  variant?: 'normal' | 'challenge'
   pick?: { pieceId: string, part?: number }
 }>()
 const emit = defineEmits<{
   (e: 'replay'): void
   (e: 'nextPart', v: { pieceId: string, part: number }): void
+  (e: 'solved', rec: any): void
 }>()
 
 const game = useGame(props.source, props.day, props.pick)
@@ -65,7 +67,7 @@ function check() {
   orderWrong.value = !ok
   if (ok) {
     markPlayed(game.piece.id)
-    pushRecord({
+    const rec = {
       day: game.day,
       pieceId: game.piece.id,
       title: game.piece.title,
@@ -77,7 +79,9 @@ function check() {
       seconds: game.seconds.value,
       solved: true,
       mode: props.mode,
-    })
+    }
+    pushRecord(rec)
+    emit('solved', rec)
   }
 }
 
@@ -128,7 +132,7 @@ defineExpose({ game })
   <section class="game">
     <header class="meta">
       <div class="meta-l">
-        <span class="badge">{{ tf(mode === 'daily' ? 'game.badgeDaily' : 'game.badgePractice', { day }) }}</span>
+        <span class="badge">{{ variant === 'challenge' ? t('game.badgeChallenge') : tf(mode === 'daily' ? 'game.badgeDaily' : 'game.badgePractice', { day }) }}</span>
         <h2>{{ pieceLabel.title }}<em v-if="partLabel">{{ partLabel }}</em></h2>
         <p class="who">
           {{ pieceLabel.who }} · {{ pieceLabel.where }}

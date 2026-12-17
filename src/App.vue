@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import GameView from './components/GameView.vue'
+import ChallengeView from './components/ChallengeView.vue'
 import SiteHeader from '../vendor/diuci-core/components/SiteHeader.vue'
 import SiteFooter from '../vendor/diuci-core/components/SiteFooter.vue'
 import MobileTabBar from '../vendor/diuci-core/components/MobileTabBar.vue'
@@ -9,7 +10,7 @@ import { dayKey, parseDayKey } from '~/logic/daily.mjs'
 import { KEYS, fmtTime, loadRecords, loadSettings, loadStage, loadPlayedPieces, saveSettings, saveStage } from '~/logic/store'
 import { t, tf } from '~/logic/locale'
 
-type View = 'daily' | 'browse' | 'stats' | 'help'
+type View = 'daily' | 'browse' | 'challenge' | 'stats' | 'help'
 
 const pieces = (corpus as any).pieces
 const today = dayKey()
@@ -128,6 +129,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
       <nav class="nav view-nav" aria-label="站内视图">
         <button :class="['tab', view === 'daily' ? 'on' : '']" @click="backToDaily">{{ t('nav.daily') }}</button>
         <button :class="['tab', view === 'browse' ? 'on' : '']" @click="view = 'browse'">{{ t('nav.browse') }}</button>
+        <button :class="['tab', view === 'challenge' ? 'on' : '']" @click="view = 'challenge'">{{ t('nav.challenge') }}</button>
         <button :class="['tab', view === 'stats' ? 'on' : '']" @click="view = 'stats'">{{ t('nav.stats') }}</button>
         <button :class="['tab', view === 'help' ? 'on' : '']" @click="view = 'help'">{{ t('nav.help') }}</button>
       </nav>
@@ -147,6 +149,15 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
         :show-pinyin="settings.showPinyin"
         @replay="backToDaily"
         @next-part="playPart"
+      />
+
+      <ChallengeView
+        v-else-if="view === 'challenge'"
+        :source="corpus"
+        :day="today"
+        :readings="readings.value"
+        :show-target="settings.showTarget"
+        :show-pinyin="settings.showPinyin"
       />
 
       <section v-else-if="view === 'browse'" class="panel">
