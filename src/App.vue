@@ -113,7 +113,7 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
   <div class="shell">
     <SiteHeader current-site="lian" />
 
-    <main class="main dc-page-in">
+    <main class="main dc-page-in" id="main-content" tabindex="-1">
       <h1 class="sr-only">连词成句</h1>
       <nav class="nav view-nav" aria-label="站内视图">
         <button :class="['tab', view === 'daily' ? 'on' : '']" @click="backToDaily">{{ t('nav.daily') }}</button>
@@ -226,11 +226,11 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 .nav{display:flex;gap:2px}
 .tab{
   border:0;background:none;color:var(--ink-soft);cursor:pointer;
-  font-family:var(--serif);font-size:14px;padding:6px 12px;border-radius:8px;opacity:.6;
+  font-family:var(--serif);font-size:14px;padding:6px 12px;border-radius:8px;
   white-space:nowrap
 }
-.tab:hover{opacity:.9}
-.tab.on{opacity:1;background:var(--tag-bg);color:var(--ink)}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--tag-bg);color:var(--ink)}
 .langs{display:flex;gap:8px;margin-top:6px}
 /* 本站顶栏比别站多一组视图 tab：≤560px 站名文字让位（印章保留），tab 行可滑动兜底，
    不许把布局视口撑出横向溢出（实测会连带 fixed 底栏一起跑出屏）。 */
