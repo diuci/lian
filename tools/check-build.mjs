@@ -133,7 +133,8 @@ function selftest() {
   cases.push('坏产物被抓（' + r.length + ' 条）')
   const goodTokens = readFileSync(TOKENS, 'utf8')
   if (checkText(goodTokens).length) { console.error('[!!] 本站 tokens.css 本身就不合格：' + checkText(goodTokens)[0]); return 1 }
-  if (!checkText(goodTokens.replace('#c8442e', '#ff0000')).length) { console.error('[!!] 改了主色没被抓到'); return 1 }
+  if (!goodTokens.includes(LIGHT['--cinnabar'])) { console.error('[!!] 本站 tokens.css 找不到亮色主色 ' + LIGHT['--cinnabar']); return 1 }
+  if (!checkText(goodTokens.replace(LIGHT['--cinnabar'], '#ff0000')).length) { console.error('[!!] 改了主色没被抓到'); return 1 }
   cases.push('改色被抓')
   if (!checkText(':root{--paper:#fff}').length) { console.error('[!!] 缺暗色块没被抓到'); return 1 }
   cases.push('缺暗色被抓')
