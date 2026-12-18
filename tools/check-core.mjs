@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // 本地 vendor 哈希 + 统一核心八站契约。锁文件由 ../diuci-core/tools/sync.mjs 生成。
 import fs from 'node:fs'
 import path from 'node:path'
@@ -8,7 +8,15 @@ import { renderFooter, renderHeader, renderTabBar } from '../vendor/diuci-core/r
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const IDS = ['home', 'k12', 'ciju', 'jiagu', 'lian', 'zimi', 'handle', 'play']
-const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const sha256 = file => {
+  let buf = fs.readFileSync(file)
+  // 文本按 LF 规范化后哈希：Windows 工作区 CRLF 与 Linux CI / Git 远端 LF 必须得到同一摘要
+  if (!buf.includes(0)) {
+    const text = buf.toString('utf8')
+    if (text.includes('\r\n')) buf = Buffer.from(text.replace(/\r\n/g, '\n'), 'utf8')
+  }
+  return crypto.createHash('sha256').update(buf).digest('hex')
+}
 function walk(dir) {
   if (!fs.existsSync(dir)) return []
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -29,7 +37,7 @@ export function sitesProblems(sites) {
   const problems = []
   if (JSON.stringify(sites.map(site => site.id)) !== JSON.stringify(IDS)) problems.push('统一核心必须恰好包含按序排列的八站')
   const ciju = sites.find(site => site.id === 'ciju')
-  if (ciju?.label !== '好词好句' || ciju?.shortLabel !== '词句') problems.push('顶栏/底栏词句标签不符合定稿')
+  if (ciju?.label !== '积累馆' || ciju?.shortLabel !== '积累馆') problems.push('顶栏/底栏积累馆标签不符合定稿')
   if (/moon|inkwave|月冕|大作战/i.test(JSON.stringify(sites))) problems.push('统一核心包含已排除站点')
   return problems
 }
@@ -43,7 +51,9 @@ function run() {
   problems.push(...sitesProblems(core.sites))
   for (const render of [renderHeader, renderFooter, renderTabBar]) {
     const html = render({ currentSite: cfg.currentSite })
-    if (!html.includes(core.sites.find(site => site.id === cfg.currentSite).href)) problems.push('核心组件未标记本站链接')
+    if (render === renderTabBar) {
+      if (!html.includes('aria-current="page"')) problems.push('移动底栏未标记当前支柱')
+    } else if (!html.includes(core.sites.find(site => site.id === cfg.currentSite).href)) problems.push('核心组件未标记本站链接')
     if (/月冕|大作战/.test(html)) problems.push('核心组件包含已排除站点')
   }
   const source = cfg.appFiles.map(rel => fs.readFileSync(path.join(ROOT, rel), 'utf8')).join('\n')
@@ -78,7 +88,7 @@ function selftest() {
   if (!lockProblems(lock, { ...files, 'extra.mjs': 'x' }).length) problems.push('多余 vendor 文件没抓到')
   const sites = JSON.parse(fs.readFileSync(new URL('../vendor/diuci-core/config/sites.json', import.meta.url), 'utf8')).sites
   if (sitesProblems(sites).length) problems.push('八站好例被误报')
-  if (!sitesProblems(sites.map(site => site.id === 'ciju' ? { ...site, shortLabel: '好词好句' } : site)).length) problems.push('移动标签错误没抓到')
+  if (!sitesProblems(sites.map(site => site.id === 'ciju' ? { ...site, shortLabel: '词句' } : site)).length) problems.push('移动标签错误没抓到')
   if (!sitesProblems([...sites, { id: 'moon' }]).length) problems.push('月冕回流没抓到')
   if (problems.length) throw new Error(problems.join('\n'))
   console.log('[ok] check-core --selftest：哈希与八站契约坏例全部抓到')
@@ -87,3 +97,4 @@ if (process.argv.includes('--selftest')) selftest()
 else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try { run() } catch (error) { console.error('[check-core] ' + error.message); process.exitCode = 1 }
 }
+

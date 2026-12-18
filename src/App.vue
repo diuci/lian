@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import GameView from './components/GameView.vue'
+import ChallengeView from './components/ChallengeView.vue'
 import SiteHeader from '../vendor/diuci-core/components/SiteHeader.vue'
 import SiteFooter from '../vendor/diuci-core/components/SiteFooter.vue'
 import MobileTabBar from '../vendor/diuci-core/components/MobileTabBar.vue'
@@ -9,7 +10,7 @@ import { dayKey, parseDayKey } from '~/logic/daily.mjs'
 import { KEYS, fmtTime, loadRecords, loadSettings, loadStage, loadPlayedPieces, saveSettings, saveStage } from '~/logic/store'
 import { t, tf } from '~/logic/locale'
 
-type View = 'daily' | 'browse' | 'stats' | 'help'
+type View = 'daily' | 'browse' | 'challenge' | 'stats' | 'help'
 
 const pieces = (corpus as any).pieces
 const today = dayKey()
@@ -56,18 +57,28 @@ const mode = computed(() => (practicePiece.value ? 'practice' : 'daily'))
 const gameDay = computed(() => (mode.value === 'daily' ? day : today))
 const pick = computed(() => (practicePiece.value ? { pieceId: practicePiece.value, part: practicePart.value } : undefined))
 
+const tagFilter = ref('')
+const stageTags = computed(() => {
+  const m = new Map<string, number>()
+  for (const p of pieces) {
+    if (p.stage !== stage.value) continue
+    for (const t of (p.tags || [])) m.set(t, (m.get(t) || 0) + 1)
+  }
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12)
+})
 const volumes = computed(() => {
   const map = new Map<string, any[]>()
   for (const p of pieces) {
     if (p.stage !== stage.value) continue
+    if (tagFilter.value && !(p.tags || []).includes(tagFilter.value)) continue
     if (!map.has(p.volume)) map.set(p.volume, [])
     map.get(p.volume)!.push(p)
   }
   return [...map.entries()]
 })
-const stageCount = computed(() => pieces.filter((p: any) => p.stage === stage.value).length)
+const stageCount = computed(() => pieces.filter((p: any) => p.stage === stage.value && (!tagFilter.value || (p.tags || []).includes(tagFilter.value))).length)
 
-function setStage(s: string) { stage.value = s; saveStage(s) }
+function setStage(s: string) { stage.value = s; tagFilter.value = ''; saveStage(s) }
 function play(p: any, part = 0) {
   practicePiece.value = p.id
   practicePart.value = part
@@ -113,10 +124,12 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
   <div class="shell">
     <SiteHeader current-site="lian" />
 
-    <main class="main dc-page-in">
+    <main class="main dc-page-in" id="main-content" tabindex="-1">
+      <h1 class="sr-only">连词成句</h1>
       <nav class="nav view-nav" aria-label="站内视图">
         <button :class="['tab', view === 'daily' ? 'on' : '']" @click="backToDaily">{{ t('nav.daily') }}</button>
         <button :class="['tab', view === 'browse' ? 'on' : '']" @click="view = 'browse'">{{ t('nav.browse') }}</button>
+        <button :class="['tab', view === 'challenge' ? 'on' : '']" @click="view = 'challenge'">{{ t('nav.challenge') }}</button>
         <button :class="['tab', view === 'stats' ? 'on' : '']" @click="view = 'stats'">{{ t('nav.stats') }}</button>
         <button :class="['tab', view === 'help' ? 'on' : '']" @click="view = 'help'">{{ t('nav.help') }}</button>
       </nav>
@@ -138,6 +151,15 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
         @next-part="playPart"
       />
 
+      <ChallengeView
+        v-else-if="view === 'challenge'"
+        :source="corpus"
+        :day="today"
+        :readings="readings.value"
+        :show-target="settings.showTarget"
+        :show-pinyin="settings.showPinyin"
+      />
+
       <section v-else-if="view === 'browse'" class="panel">
         <h2>{{ t('browse.title') }}</h2>
         <p class="lead">{{ tf('browse.lead', { count: corpus.count }) }}</p>
@@ -149,6 +171,11 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
           <button v-for="s in ['小学', '初中', '高中']" :key="s"
             :class="['pill', stage === s ? 'on' : '']" @click="setStage(s)">{{ s }}</button>
           <span class="dim">{{ tf('browse.count', { n: stageCount }) }}</span>
+        </div>
+        <div v-if="stageTags.length" class="stages theme-row">
+          <span class="dim theme-label">主题</span>
+          <button :class="['pill', tagFilter === '' ? 'on' : '']" @click="tagFilter = ''">全部</button>
+          <button v-for="[tg, n] in stageTags" :key="tg" :class="['pill', tagFilter === tg ? 'on' : '']" @click="tagFilter = tagFilter === tg ? '' : tg">{{ tg }} {{ n }}</button>
         </div>
         <div v-for="[vol, list] in volumes" :key="vol" class="vol">
           <h3>{{ vol }}</h3>
@@ -219,16 +246,17 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 </template>
 
 <style scoped>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .shell{min-height:100%;display:flex;flex-direction:column}
 /* 顶栏/页脚/圆钮样式单源 core/chrome.css（v3）——这里只留本站特有的视图 tab。 */
 .nav{display:flex;gap:2px}
 .tab{
   border:0;background:none;color:var(--ink-soft);cursor:pointer;
-  font-family:var(--serif);font-size:14px;padding:6px 12px;border-radius:8px;opacity:.6;
+  font-family:var(--serif);font-size:14px;padding:6px 12px;border-radius:8px;
   white-space:nowrap
 }
-.tab:hover{opacity:.9}
-.tab.on{opacity:1;background:var(--tag-bg);color:var(--ink)}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--tag-bg);color:var(--ink)}
 .langs{display:flex;gap:8px;margin-top:6px}
 /* 本站顶栏比别站多一组视图 tab：≤560px 站名文字让位（印章保留），tab 行可滑动兜底，
    不许把布局视口撑出横向溢出（实测会连带 fixed 底栏一起跑出屏）。 */
@@ -255,6 +283,8 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
 .dim{color:var(--ink-faint);font-size:12.5px}
 .excluded span{display:inline-block;margin-right:10px}
 .stages{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.theme-row{flex-wrap:wrap;margin-top:10px}
+.theme-label{margin-right:2px}
 .pill{
   border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
   border-radius:999px;min-height:36px;padding:6px 14px;cursor:pointer;font-family:var(--serif);font-size:13.5px

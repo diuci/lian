@@ -10,6 +10,7 @@ export const KEYS = {
   settings: 'lian-settings',
   records: 'lian-records',
   pieces: 'lian-pieces',
+  challenge: 'lian-challenge',
 }
 
 export type Settings = {
@@ -133,6 +134,77 @@ export function markPlayed(pieceId: string) {
   const o = loadPlayedPieces()
   o[pieceId] = (o[pieceId] || 0) + 1
   try { localStorage.setItem(KEYS.pieces, JSON.stringify(o)) } catch {}
+}
+
+export type LongBest = { seconds: number, mistakes: number }
+export type ChallengeState = {
+  version: 1
+  long10: Record<string, LongBest>
+  long20: Record<string, LongBest>
+  fixRounds: number
+  fixSets: number
+  fixBestSet: number
+}
+export const EMPTY_CHALLENGE: ChallengeState = {
+  version: 1, long10: {}, long20: {}, fixRounds: 0, fixSets: 0, fixBestSet: 0,
+}
+
+function sanitizeBests(value: unknown): Record<string, LongBest> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  const out: Record<string, LongBest> = {}
+  for (const [id, raw] of Object.entries(value as Record<string, any>)) {
+    if (!id || !raw || typeof raw !== 'object') continue
+    const seconds = Math.max(0, Number(raw.seconds) || 0)
+    const mistakes = Math.max(0, Number(raw.mistakes) || 0)
+    out[id] = { seconds, mistakes }
+  }
+  return out
+}
+
+/** 挑战进度：长关记录每关最佳用时与最少连错，错句重排记录累计题数、组数与最佳组用时。 */
+export function loadChallenge(): ChallengeState {
+  const raw = read<any>(KEYS.challenge, { ...EMPTY_CHALLENGE })
+  return {
+    version: 1,
+    long10: sanitizeBests(raw && raw.long10),
+    long20: sanitizeBests(raw && raw.long20),
+    fixRounds: Math.max(0, Number(raw && raw.fixRounds) || 0),
+    fixSets: Math.max(0, Number(raw && raw.fixSets) || 0),
+    fixBestSet: Math.max(0, Number(raw && raw.fixBestSet) || 0),
+  }
+}
+
+function saveChallenge(state: ChallengeState): ChallengeState {
+  write(KEYS.challenge, state)
+  return state
+}
+
+export function markLongBest(kind: 'long10' | 'long20', id: string, seconds: number, mistakes: number): ChallengeState {
+  const state = loadChallenge()
+  const prev = state[kind][id]
+  const next = {
+    seconds: Math.max(0, Math.round(seconds)),
+    mistakes: Math.max(0, Math.round(mistakes)),
+  }
+  // 重玩时只在更快、或同样快且连错更少时刷新最佳成绩，避免把好成绩覆盖掉。
+  if (!prev || next.seconds < prev.seconds || (next.seconds === prev.seconds && next.mistakes < prev.mistakes)) {
+    state[kind] = { ...state[kind], [id]: next }
+  }
+  return saveChallenge(state)
+}
+
+export function markFixRoundDone(): ChallengeState {
+  const state = loadChallenge()
+  state.fixRounds += 1
+  return saveChallenge(state)
+}
+
+export function markFixSetDone(seconds: number): ChallengeState {
+  const state = loadChallenge()
+  state.fixSets += 1
+  const s = Math.max(0, Math.round(seconds))
+  if (!state.fixBestSet || (s > 0 && s < state.fixBestSet)) state.fixBestSet = s
+  return saveChallenge(state)
 }
 
 export function shareText(rec: Record_, url: string) {

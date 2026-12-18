@@ -5,6 +5,9 @@ import StrandPanel from './StrandPanel.vue'
 import { useGame } from '~/logic/game'
 import { fmtTime, markPlayed, pushRecord, shareText } from '~/logic/store'
 import { t, tf } from '~/logic/locale'
+import relatedData from '~/data/related.json'
+
+type RelatedEntry = { poemTitle: string; poemAuthor: string; poemUrl: string; story?: { slug: string; title: string; url: string } }
 
 const props = defineProps<{
   // 整份课文快照：词库 + 已发出去日子的冻结记录
@@ -14,11 +17,13 @@ const props = defineProps<{
   readings: Record<string, { common: string }>
   showTarget: boolean
   showPinyin: boolean
+  variant?: 'normal' | 'challenge'
   pick?: { pieceId: string, part?: number }
 }>()
 const emit = defineEmits<{
   (e: 'replay'): void
   (e: 'nextPart', v: { pieceId: string, part: number }): void
+  (e: 'solved', rec: any): void
 }>()
 
 const game = useGame(props.source, props.day, props.pick)
@@ -33,6 +38,7 @@ const partLabel = computed(() => totalParts.value > 1
   ? tf('game.partXY', { n: game.part + 1, total: totalParts.value })
   : '')
 const wrongChars = computed(() => Array.from(game.lastWrong.value))
+const related = computed<RelatedEntry | null>(() => (relatedData as Record<string, RelatedEntry>)[game.piece.id] || null)
 
 const pieceLabel = computed(() => {
   const p = game.piece
@@ -65,7 +71,7 @@ function check() {
   orderWrong.value = !ok
   if (ok) {
     markPlayed(game.piece.id)
-    pushRecord({
+    const rec = {
       day: game.day,
       pieceId: game.piece.id,
       title: game.piece.title,
@@ -77,7 +83,9 @@ function check() {
       seconds: game.seconds.value,
       solved: true,
       mode: props.mode,
-    })
+    }
+    pushRecord(rec)
+    emit('solved', rec)
   }
 }
 
@@ -128,7 +136,7 @@ defineExpose({ game })
   <section class="game">
     <header class="meta">
       <div class="meta-l">
-        <span class="badge">{{ tf(mode === 'daily' ? 'game.badgeDaily' : 'game.badgePractice', { day }) }}</span>
+        <span class="badge">{{ variant === 'challenge' ? t('game.badgeChallenge') : tf(mode === 'daily' ? 'game.badgeDaily' : 'game.badgePractice', { day }) }}</span>
         <h2>{{ pieceLabel.title }}<em v-if="partLabel">{{ partLabel }}</em></h2>
         <p class="who">
           {{ pieceLabel.who }} · {{ pieceLabel.where }}
@@ -189,6 +197,11 @@ defineExpose({ game })
       </template>
     </div>
 
+    <p v-if="game.phase.value === 'done' && related" class="related-links">
+      <a :href="related.poemUrl" target="_blank" rel="noopener">{{ tf('game.backPoem', { title: related.poemTitle }) }}</a>
+      <a v-if="related.story" :href="related.story.url" target="_blank" rel="noopener">{{ tf('game.backStory', { title: related.story.title }) }}</a>
+    </p>
+
     <label v-if="shareBox.value" class="share-box">
       <span>{{ t('game.shareLabel') }}</span>
       <input ref="shareRef" readonly :value="shareBox.value" @focus="($event.target as HTMLInputElement).select()" />
@@ -232,6 +245,9 @@ defineExpose({ game })
 .wrongline em{font-style:normal;color:var(--cinnabar);margin-left:6px}
 .linkbtn{border:0;background:none;color:var(--cinnabar);cursor:pointer;font-size:12.5px;padding:0 0 0 8px;text-decoration:underline}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.related-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13px;line-height:1.7}
+.related-links a{color:var(--cinnabar);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--cinnabar) 35%,transparent)}
+.related-links a:hover{border-bottom-color:currentColor}
 .share-box{display:block;margin-top:10px}
 .share-box span{display:block;font-size:12.5px;color:var(--ink-faint);margin-bottom:6px}
 .share-box input{

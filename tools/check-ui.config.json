@@ -14,7 +14,7 @@
     "description": "连词成句：每天一段必背课文。在字块里连出相邻的字，找回每一句，再把它们排回原文顺序。小学到高中的必背篇目都能玩。",
     "canonical": "https://lian.diuci.com/",
     "schemaType": "Game",
-    "bodyHtml": "<main class=\"dc-page-in seo-shell\"><h1>连词成句</h1><p>每天一段必背课文，在字块里连出相邻的字，找回每一句，再把它们排回原文顺序。</p><section><h2>每日题</h2><p>按当天篇目连接句子、调整顺序并核对，记录连续完成天数。</p></section><section><h2>浏览与练习</h2><p>按小学、初中、高中选择篇目，随时回练；战绩与显示设置保留在本地。</p></section></main>",
+    "bodyHtml": "<main id=\"main-content\" tabindex=\"-1\" class=\"dc-page-in seo-shell\"><h1>连词成句</h1><p>每天一段必背课文，在字块里连出相邻的字，找回每一句，再把它们排回原文顺序。</p><section><h2>每日题</h2><p>按当天篇目连接句子、调整顺序并核对，记录连续完成天数。</p></section><section><h2>浏览与练习</h2><p>按小学、初中、高中选择篇目，随时回练；战绩与显示设置保留在本地。</p></section></main>",
     "urls": ["https://lian.diuci.com/"]
   }
 }

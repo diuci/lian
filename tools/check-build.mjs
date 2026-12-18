@@ -25,12 +25,12 @@ const LIGHT = {
   '--paper-2': '#eae0cd',
   '--ink': '#241f1a',
   '--ink-soft': '#5b5147',
-  '--ink-faint': '#8a7f72',
-  '--cinnabar': '#c8442e',
-  '--cinnabar-deep': '#a33524',
-  '--celadon': '#5f8d7d',
+  '--ink-faint': '#6b6054',
+  '--cinnabar': '#b23a25',
+  '--cinnabar-deep': '#8d2c1d',
+  '--celadon': '#3f6e5e',
   '--indigo': '#3c5a78',
-  '--gold': '#c08a2e',
+  '--gold': '#8c5e16',
   '--line': '#d8cbb4',
   '--radius': '16px',
 }
@@ -133,7 +133,8 @@ function selftest() {
   cases.push('坏产物被抓（' + r.length + ' 条）')
   const goodTokens = readFileSync(TOKENS, 'utf8')
   if (checkText(goodTokens).length) { console.error('[!!] 本站 tokens.css 本身就不合格：' + checkText(goodTokens)[0]); return 1 }
-  if (!checkText(goodTokens.replace('#c8442e', '#ff0000')).length) { console.error('[!!] 改了主色没被抓到'); return 1 }
+  if (!goodTokens.includes(LIGHT['--cinnabar'])) { console.error('[!!] 本站 tokens.css 找不到亮色主色 ' + LIGHT['--cinnabar']); return 1 }
+  if (!checkText(goodTokens.replace(LIGHT['--cinnabar'], '#ff0000')).length) { console.error('[!!] 改了主色没被抓到'); return 1 }
   cases.push('改色被抓')
   if (!checkText(':root{--paper:#fff}').length) { console.error('[!!] 缺暗色块没被抓到'); return 1 }
   cases.push('缺暗色被抓')
