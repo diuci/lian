@@ -11,7 +11,7 @@ const DIST = resolve(HERE, '../dist')
 const TOKENS = resolve(HERE, '../vendor/diuci-core/styles/tokens.css')
 
 const ANCHORS = [
-  '<title>连词成句 · 把必背课文连出来 | 丢词夺理</title>',
+  '<title>连词成句 · 把打乱的诗句排回原样 | 丢词夺理</title>',
   'lian.diuci.com',
   'dc-theme',
   'https://diuci.com/legal/',
