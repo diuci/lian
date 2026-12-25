@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --port 4455",
     "prebuild": "npm run check:core && npm run sync:core",
-    "build": "node tools/seo.mjs && vite build && node tools/seo.mjs --check",
+    "build": "node tools/seo.mjs && vite build && node ../diuci-core/tools/write-404.mjs --out=dist --site=lian && node tools/seo.mjs --check",
     "typecheck": "tsc --noEmit",
     "sync:core": "node ../diuci-core/tools/sync.mjs --target .",
     "check:seo": "node tools/seo.mjs --check",
