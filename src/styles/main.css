@@ -44,13 +44,14 @@ a:hover{border-bottom-color:var(--cinnabar)}
 button{font-family:inherit}
 
 .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border:1px solid var(--cinnabar-deep);
   background:var(--cinnabar);color:var(--on-accent);
-  border-radius:12px;min-height:var(--dc-control-h);padding:8px 18px;cursor:pointer;
-  font-family:var(--serif);font-size:14px;letter-spacing:.04em;
-  opacity:.92;transition:opacity .18s ease,transform .12s ease;
+  border-radius:999px;min-height:var(--dc-control-h);padding:0 22px;cursor:pointer;
+  font-family:var(--round);font-size:15px;line-height:1.2;letter-spacing:0;
+  transition:filter .18s ease,transform .12s ease;
 }
-.btn:hover{opacity:1}
+.btn:hover{filter:brightness(1.06)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.4;cursor:default}
 

@@ -127,7 +127,7 @@ if (typeof window !== 'undefined') {
   border:1px solid var(--line);
   background:var(--surface-hi);
   color:var(--ink);
-  border-radius:10px;
+  border-radius:var(--radius-sm);
   font-family:var(--brush);
   line-height:1;
   display:flex;align-items:center;justify-content:center;
@@ -149,11 +149,11 @@ if (typeof window !== 'undefined') {
 .ch{position:relative;z-index:1}
 .py{
   position:absolute;top:3px;left:0;right:0;text-align:center;
-  font-size:9px;color:var(--ink-faint);font-family:var(--serif);z-index:1;
+  font-size:13px;line-height:1;color:var(--ink-faint);font-family:var(--serif);z-index:1;
 }
 .tile.on .py,.tile.ok .py{color:var(--on-accent);opacity:.8}
 .ord{
-  position:absolute;right:3px;bottom:2px;font-size:9px;opacity:.75;
+  position:absolute;right:4px;bottom:3px;font-size:13px;line-height:1;opacity:.75;
   font-family:var(--serif);z-index:1;
 }
 </style>

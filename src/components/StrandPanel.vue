@@ -75,22 +75,22 @@ function pinyin(unitIndex: number) {
 .strands{margin-top:18px}
 .head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
 .head b{font-family:var(--round);font-size:15px;letter-spacing:.06em}
-.dim{color:var(--ink-faint);font-size:12.5px}
+.dim{color:var(--ink-faint);font-size:13px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .row{
   display:flex;align-items:flex-start;gap:10px;
-  padding:8px 10px;border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);
   background:var(--surface);
 }
 .row.done{border-color:var(--celadon);background:var(--wash-3)}
 .row.picked{border-color:var(--cinnabar);background:var(--wash-2)}
 .row.wrong{border-color:var(--gold);background:var(--wash-1);box-shadow:inset 3px 0 0 var(--gold)}
 .no{
-  flex:none;width:18px;font-size:12px;color:var(--ink-faint);
+  flex:none;width:22px;font-size:13px;color:var(--ink-faint);
   font-family:var(--serif);padding-top:2px
 }
 .txt{font-family:var(--brush);font-size:17px;line-height:1.5;flex:1}
-.pyline{display:block;font-style:normal;font-size:11px;color:var(--ink-faint);letter-spacing:.02em}
-.tick{flex:none;font-size:11.5px;color:var(--celadon)}
+.pyline{display:block;font-style:normal;font-size:13px;color:var(--ink-faint);letter-spacing:.02em}
+.tick{flex:none;font-size:13px;color:var(--celadon)}
 .swappable{cursor:pointer}
 </style>

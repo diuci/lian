@@ -227,32 +227,32 @@ defineExpose({ game })
 .game > *{max-width:760px;margin-inline:auto}
 .meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin:14px 0 16px}
 .badge{
-  display:inline-block;font-size:11.5px;letter-spacing:.12em;color:var(--cinnabar);
-  border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)
+  display:inline-flex;align-items:center;min-height:30px;font-size:13px;letter-spacing:.1em;color:var(--cinnabar);
+  border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--surface)
 }
-.meta h2{margin:6px 0 2px;font-family:var(--round);font-size:22px;font-weight:600}
-.meta h2 em{font-style:normal;font-size:12px;color:var(--ink-faint);margin-left:8px}
+.meta h2{margin:6px 0 2px;font-family:var(--round);font-size:24px;font-weight:700}
+.meta h2 em{font-style:normal;font-size:13px;color:var(--ink-faint);margin-left:8px}
 .who{margin:0;font-size:13px;color:var(--ink-soft)}
-.meta-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12.5px;color:var(--ink-faint)}
+.meta-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--ink-faint)}
 .mis{color:var(--gold)}
-.dropped{font-size:12.5px;color:var(--ink-soft);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.dropped{font-size:13px;color:var(--ink-soft);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:8px 12px}
 .dropped span{display:inline-block;margin-left:8px;color:var(--gold)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .cur{flex:1;min-width:160px;font-size:13.5px;color:var(--ink-soft);font-family:var(--brush);font-size:16px}
 .okline{color:var(--celadon)}
-.wrongline{display:block;font-family:var(--serif);font-size:12.5px;color:var(--ink-soft)}
+.wrongline{display:block;font-family:var(--serif);font-size:13px;color:var(--ink-soft)}
 .wrongline .lc.bad{color:var(--cinnabar);border-bottom:2px solid var(--cinnabar);font-weight:600}
 .wrongline em{font-style:normal;color:var(--cinnabar);margin-left:6px}
-.linkbtn{border:0;background:none;color:var(--cinnabar);cursor:pointer;font-size:12.5px;padding:0 0 0 8px;text-decoration:underline}
+.linkbtn{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;color:var(--cinnabar);cursor:pointer;font-size:13px;padding:0 8px;text-decoration:underline}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .related-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:13px;line-height:1.7}
 .related-links a{color:var(--cinnabar);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--cinnabar) 35%,transparent)}
 .related-links a:hover{border-bottom-color:currentColor}
 .share-box{display:block;margin-top:10px}
-.share-box span{display:block;font-size:12.5px;color:var(--ink-faint);margin-bottom:6px}
+.share-box span{display:block;font-size:13px;color:var(--ink-faint);margin-bottom:6px}
 .share-box input{
-  width:100%;font-family:var(--serif);font-size:13px;color:var(--ink);
-  padding:9px 11px;border-radius:10px;border:1px solid var(--line);
+  width:100%;min-height:44px;font-family:var(--serif);font-size:14px;color:var(--ink);
+  padding:9px 12px;border-radius:var(--radius-sm);border:1px solid var(--line);
   background:var(--surface-3)
 }
 </style>

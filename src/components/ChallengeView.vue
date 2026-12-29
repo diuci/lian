@@ -140,7 +140,7 @@ function fixWho(r: any) {
 <template>
   <section class="challenge">
     <header class="ch-head">
-      <p class="eyebrow">{{ t('ch.eyebrow') }}</p>
+      <p class="dc-kicker">{{ t('ch.eyebrow') }}</p>
       <h2>{{ t('ch.title') }}</h2>
       <p class="lead">{{ t('ch.lead') }}</p>
     </header>
@@ -242,46 +242,45 @@ function fixWho(r: any) {
 <style scoped>
 .challenge{max-width:760px;margin:0 auto;padding:0 var(--dc-gutter)}
 .ch-head{margin:16px 0 14px}
-.eyebrow{margin:0 0 4px;font-size:11.5px;letter-spacing:.14em;color:var(--cinnabar)}
 .ch-head h2{margin:0 0 6px;font-family:var(--round);font-size:24px;font-weight:600}
-.ch-head .lead{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-soft)}
+.ch-head .lead{margin:0;font-size:15px;line-height:1.8;color:var(--ink-soft)}
 .ch-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;margin-bottom:14px;scrollbar-width:none}
 .ch-tabs::-webkit-scrollbar{display:none}
 .ch-tab{
   flex:1;min-width:132px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;background:var(--surface);
   color:var(--ink-soft);cursor:pointer;text-align:left;font-family:var(--serif)
 }
-.ch-tab b{font-size:14px;color:var(--ink);font-weight:600}
-.ch-tab span{font-size:11.5px;color:var(--ink-faint)}
+.ch-tab b{font-size:15px;color:var(--ink);font-weight:600}
+.ch-tab span{font-size:13px;color:var(--ink-faint)}
 .ch-tab.on{border-color:var(--cinnabar);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--cinnabar)}
 .lv-card{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;
-  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+  border:1px solid var(--line);border-radius:var(--dc-card-radius);padding:14px 16px;background:var(--surface)}
 .lv-main{display:flex;flex-direction:column;gap:3px;min-width:0}
-.lv-no{font-size:11.5px;letter-spacing:.08em;color:var(--cinnabar)}
+.lv-no{font-size:13px;letter-spacing:.08em;color:var(--cinnabar)}
 .lv-title{font-family:var(--round);font-size:18px;font-weight:600}
-.lv-who{font-size:12.5px;color:var(--ink-soft)}
-.lv-side{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:12.5px;color:var(--ink-soft)}
+.lv-who{font-size:13px;color:var(--ink-soft)}
+.lv-side{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13px;color:var(--ink-soft)}
 .lv-side b{color:var(--ink)}
 .best{color:var(--celadon)}
 .dim{color:var(--ink-faint)}
 .lv-bar{height:6px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin:10px 0}
 .lv-bar span{display:block;height:100%;border-radius:999px;background:var(--cinnabar);transition:width .2s}
 .lv-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.fx-panel{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.fx-panel{border:1px solid var(--line);border-radius:var(--dc-card-radius);padding:14px 16px;background:var(--surface)}
 .fx-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin-bottom:10px}
 .fx-top > div:first-child{display:flex;flex-direction:column;gap:3px;min-width:0}
-.fx-stats{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink-soft)}
+.fx-stats{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-soft)}
 .fx-stats span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface-2)}
-.fx-tip{margin:0 0 10px;font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+.fx-tip{margin:0 0 12px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
 .fx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .fx-block{
-  width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;
-  padding:10px 12px;background:var(--surface-2);color:var(--ink);cursor:pointer;text-align:left;
+  width:100%;min-height:48px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--radius);
+  padding:10px 14px;background:var(--surface-2);color:var(--ink);cursor:pointer;text-align:left;
   font-family:var(--brush);font-size:17px;line-height:1.55;transition:border-color .15s,background .15s
 }
 .fx-block:hover{border-color:var(--ink-faint)}
-.fx-num{flex:none;font-family:var(--serif);font-size:11.5px;color:var(--ink-faint);width:18px;text-align:center}
+.fx-num{flex:none;font-family:var(--serif);font-size:13px;color:var(--ink-faint);width:22px;text-align:center}
 .fx-text{flex:1;min-width:0}
 .fx-block.picked{border-color:var(--cinnabar);background:var(--surface);box-shadow:inset 0 0 0 1px var(--cinnabar)}
 .fx-block.bad{border-color:var(--cinnabar);background:var(--surface)}
@@ -289,7 +288,7 @@ function fixWho(r: any) {
 .fx-block.ok{border-color:var(--celadon)}
 .fx-block.ok .fx-text{color:var(--celadon)}
 .fx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-.cur{flex:1;min-width:160px;font-size:13.5px;color:var(--ink-soft)}
+.cur{flex:1;min-width:160px;font-size:15px;color:var(--ink-soft)}
 .okline{color:var(--celadon)}
 .fx-wrong{color:var(--cinnabar)}
 @media (max-width:560px){
