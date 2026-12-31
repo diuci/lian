@@ -1,7 +1,7 @@
 {
   "contentVersion": "2026.10.03",
-  "sourceSha256": "166098344f2d71cc25ff9845dd8c16ec219f00b5a2d1fddc5bbd1aae6e1f2114",
-  "count": 3958,
+  "sourceSha256": "cfb74a6651578c2d84498dece85ae974b2d9614828a337a0b02fabe77e9805b0",
+  "count": 3957,
   "chars": {
     "㔩": {
       "readings": [
@@ -8616,12 +8616,6 @@
         "yī"
       ],
       "common": "yī"
-    },
-    "揜": {
-      "readings": [
-        "yǎn"
-      ],
-      "common": "yǎn"
     },
     "握": {
       "readings": [
