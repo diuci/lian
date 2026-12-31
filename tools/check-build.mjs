@@ -32,7 +32,7 @@ const LIGHT = {
   '--indigo': '#3c5a78',
   '--gold': '#8c5e16',
   '--line': '#d8cbb4',
-  '--radius': '18px',
+  '--radius': '14px',
 }
 const DARK = {
   '--paper': '#17140f',
