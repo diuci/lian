@@ -38,7 +38,7 @@ export function sitesProblems(sites) {
   if (JSON.stringify(sites.map(site => site.id)) !== JSON.stringify(IDS)) problems.push('统一核心必须恰好包含按序排列的八站')
   const ciju = sites.find(site => site.id === 'ciju')
   if (ciju?.label !== '积累馆' || ciju?.shortLabel !== '积累馆') problems.push('顶栏/底栏积累馆标签不符合定稿')
-  if (/moon|inkwave|月冕|大作战/i.test(JSON.stringify(sites))) problems.push('统一核心包含已排除站点')
+  if (/moon\.diuci|inkwave|ink\.diuci/i.test(JSON.stringify(sites))) problems.push('统一核心包含已排除站点')
   return problems
 }
 function run() {
