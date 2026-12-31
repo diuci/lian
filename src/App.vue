@@ -56,6 +56,12 @@ const replayKey = ref(0)
 const mode = computed(() => (practicePiece.value ? 'practice' : 'daily'))
 const gameDay = computed(() => (mode.value === 'daily' ? day : today))
 const pick = computed(() => (practicePiece.value ? { pieceId: practicePiece.value, part: practicePart.value } : undefined))
+// 每日题按当前学段取题池：低龄默认只遇到小学短篇，不再被课外长篇挤占。
+// 已冻结的历史日期仍从 history 原样回放，不受学段切换影响。
+const dailySource = computed(() => {
+  const pool = pieces.filter((p: any) => p.stage === stage.value)
+  return pool.length ? { ...corpus, pieces: pool } : corpus
+})
 
 const tagFilter = ref('')
 const stageTags = computed(() => {
@@ -137,10 +143,15 @@ onMounted(() => { if (view.value === 'stats') refreshRecords() })
         {{ tf('notice.badLink', { id: badLink }) }}
         {{ t('notice.maybeVersion') }}<a href="#" @click.prevent="view = 'browse'">{{ t('notice.browse') }}</a>{{ t('notice.pickTail') }}
       </p>
+      <div v-if="view === 'daily' && mode === 'daily'" class="stages daily-stages">
+        <span class="dim">今天玩哪个学段：</span>
+        <button v-for="s in ['小学', '初中', '高中']" :key="s"
+          :class="['pill', stage === s ? 'on' : '']" @click="setStage(s)">{{ s }}</button>
+      </div>
       <GameView
         v-if="view === 'daily'"
-        :key="gameDay + '|' + practicePiece + '|' + replayKey"
-        :source="corpus"
+        :key="stage + '|' + gameDay + '|' + practicePiece + '|' + replayKey"
+        :source="mode === 'daily' ? dailySource : corpus"
         :day="gameDay"
         :mode="mode"
         :pick="pick"
